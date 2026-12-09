@@ -1,0 +1,205 @@
+{
+  "name": "polish",
+  "winner": "d58ad0eacab84623e6145a5bfd4984ec9fbdf0ff2b579d5eb6e6e06f48cf8223",
+  "screen": {
+    "ppo-screen": 7710.13671875,
+    "original": 7695.41015625,
+    "polish": 7712.890625,
+    "low-rate-top": 7707.9296875,
+    "low-rate-top-with-start": 7711.953125,
+    "anchored-top": 7711.9140625,
+    "anchored-top-with-start": 7708.0859375,
+    "scratch-continuation-top": 7634.19921875,
+    "scratch-continuation-top-with-start": 7635.87890625,
+    "warm-top-across": 7717.63671875,
+    "warm-top-across-with-start": 7713.2421875,
+    "quarter-update": 7701.6796875,
+    "three-quarter-update": 7708.9453125
+  },
+  "select": {
+    "ppo-screen": {
+      "mean": 7709.176432291667,
+      "vs_original": {
+        "n": 3072,
+        "delta": 11.949869791666666,
+        "ci": [
+          8.447184244791666,
+          15.410237630208332
+        ],
+        "wins": 924,
+        "ties": 1449,
+        "losses": 699
+      }
+    },
+    "original": {
+      "mean": 7697.2265625,
+      "vs_original": {
+        "n": 3072,
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 3072,
+        "losses": 0
+      }
+    },
+    "warm-top-across": {
+      "mean": 7712.936197916667,
+      "vs_original": {
+        "n": 3072,
+        "delta": 15.709635416666666,
+        "ci": [
+          11.875,
+          19.508544921875
+        ],
+        "wins": 1060,
+        "ties": 1271,
+        "losses": 741
+      }
+    },
+    "warm-top-across-with-start": {
+      "mean": 7708.095703125,
+      "vs_original": {
+        "n": 3072,
+        "delta": 10.869140625,
+        "ci": [
+          6.920491536458334,
+          14.677734375
+        ],
+        "wins": 947,
+        "ties": 1418,
+        "losses": 707
+      }
+    },
+    "polish": {
+      "mean": 7713.294270833333,
+      "vs_original": {
+        "n": 3072,
+        "delta": 16.067708333333332,
+        "ci": [
+          12.447916666666666,
+          19.729980468749996
+        ],
+        "wins": 1037,
+        "ties": 1345,
+        "losses": 690
+      }
+    }
+  },
+  "test": {
+    "winner": {
+      "stats": {
+        "n": 4096,
+        "mean": 7708.23974609375,
+        "mean_ci": [
+          7703.6865234375,
+          7712.751647949219
+        ],
+        "minimum": 7000,
+        "minimum_seed": 81500196,
+        "p01": 7270.0,
+        "p05": 7510.0,
+        "at_least_8000": 0.015625,
+        "maximum": 8130,
+        "maximum_seed": 81500166
+      },
+      "vs_winner": {
+        "n": 4096,
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 4096,
+        "losses": 0
+      }
+    },
+    "previous": {
+      "stats": {
+        "n": 4096,
+        "mean": 7693.994140625,
+        "mean_ci": [
+          7689.2454833984375,
+          7698.684143066406
+        ],
+        "minimum": 7000,
+        "minimum_seed": 81501499,
+        "p01": 7270.0,
+        "p05": 7440.0,
+        "at_least_8000": 0.01416015625,
+        "maximum": 8200,
+        "maximum_seed": 81501362
+      },
+      "vs_winner": {
+        "n": 4096,
+        "delta": -14.24560546875,
+        "ci": [
+          -17.38531494140625,
+          -11.03753662109375
+        ],
+        "wins": 975,
+        "ties": 1731,
+        "losses": 1390
+      }
+    },
+    "trajectory": {
+      "stats": {
+        "n": 4096,
+        "mean": 7709.89013671875,
+        "mean_ci": [
+          7705.053649902344,
+          7714.719299316406
+        ],
+        "minimum": 7000,
+        "minimum_seed": 81501387,
+        "p01": 7270.0,
+        "p05": 7440.0,
+        "at_least_8000": 0.021240234375,
+        "maximum": 8130,
+        "maximum_seed": 81500167
+      },
+      "vs_winner": {
+        "n": 4096,
+        "delta": 1.650390625,
+        "ci": [
+          -1.923828125,
+          5.295471191406249
+        ],
+        "wins": 1344,
+        "ties": 1527,
+        "losses": 1225
+      }
+    },
+    "guided": {
+      "stats": {
+        "n": 4096,
+        "mean": 7702.97607421875,
+        "mean_ci": [
+          7698.273864746094,
+          7707.70751953125
+        ],
+        "minimum": 7000,
+        "minimum_seed": 81501809,
+        "p01": 7270.0,
+        "p05": 7440.0,
+        "at_least_8000": 0.01708984375,
+        "maximum": 8200,
+        "maximum_seed": 81501135
+      },
+      "vs_winner": {
+        "n": 4096,
+        "delta": -5.263671875,
+        "ci": [
+          -8.90142822265625,
+          -1.6332397460937509
+        ],
+        "wins": 1272,
+        "ties": 1514,
+        "losses": 1310
+      }
+    }
+  }
+}

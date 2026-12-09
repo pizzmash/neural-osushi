@@ -1,0 +1,161 @@
+{
+  "winner": "three-gentle",
+  "sha256": "337203aed76303156e810c4e20b5e1f789eeb116c76e37a9e1a8c23e51b3712c",
+  "parent": "5855b7e64d3c18425961ef33bb05b83654de65835ff1b3aeef77533f5ef57aa7",
+  "base_mean": 7717.71728515625,
+  "selection": {
+    "pair": {
+      "mean": 7718.62548828125,
+      "vs_parent": {
+        "n": 4096,
+        "delta": 0.908203125,
+        "ci": [
+          -0.62255859375,
+          2.409729003906249
+        ],
+        "wins": 361,
+        "ties": 3415,
+        "losses": 320
+      },
+      "sha256": "14faad9d5e773b9b864dd502b0bb23c098afdc6d00fd9fdedcd01adfac05893c"
+    },
+    "three": {
+      "mean": 7718.14453125,
+      "vs_parent": {
+        "n": 4096,
+        "delta": 0.42724609375,
+        "ci": [
+          -1.2158203125,
+          2.031311035156249
+        ],
+        "wins": 360,
+        "ties": 3401,
+        "losses": 335
+      },
+      "sha256": "fbe8be38485b7d1762762e0408ff1d198d3c133ff613ac85cba75b9ac40e00d5"
+    },
+    "three-gentle": {
+      "mean": 7718.8671875,
+      "vs_parent": {
+        "n": 4096,
+        "delta": 1.14990234375,
+        "ci": [
+          -0.2906494140624999,
+          2.62451171875
+        ],
+        "wins": 294,
+        "ties": 3548,
+        "losses": 254
+      },
+      "sha256": "337203aed76303156e810c4e20b5e1f789eeb116c76e37a9e1a8c23e51b3712c"
+    }
+  },
+  "test_first": 94000000,
+  "test": {
+    "candidate": {
+      "n": 8192,
+      "mean": 7715.316162109375,
+      "mean_ci": [
+        7711.944549560547,
+        7718.620635986328
+      ],
+      "minimum": 7000,
+      "minimum_seed": 94000999,
+      "p01": 7270.0,
+      "p05": 7510.0,
+      "at_least_8000": 0.0228271484375,
+      "maximum": 8130,
+      "maximum_seed": 94000085
+    },
+    "expanded_mc": {
+      "n": 8192,
+      "mean": 7713.472900390625,
+      "mean_ci": [
+        7710.150115966797,
+        7716.810455322266
+      ],
+      "minimum": 7000,
+      "minimum_seed": 94003539,
+      "p01": 7270.0,
+      "p05": 7510.0,
+      "at_least_8000": 0.02197265625,
+      "maximum": 8130,
+      "maximum_seed": 94000085
+    },
+    "trajectory": {
+      "n": 8192,
+      "mean": 7708.792724609375,
+      "mean_ci": [
+        7705.352722167969,
+        7712.147308349609
+      ],
+      "minimum": 7000,
+      "minimum_seed": 94001305,
+      "p01": 7270.0,
+      "p05": 7440.0,
+      "at_least_8000": 0.0223388671875,
+      "maximum": 8200,
+      "maximum_seed": 94004955
+    }
+  },
+  "vs": {
+    "expanded_mc": {
+      "n": 8192,
+      "delta": 1.84326171875,
+      "ci": [
+        0.838592529296875,
+        2.8638000488281246
+      ],
+      "wins": 662,
+      "ties": 7013,
+      "losses": 517
+    },
+    "trajectory": {
+      "n": 8192,
+      "delta": 6.5234375,
+      "ci": [
+        4.033203125,
+        9.0771484375
+      ],
+      "wins": 2700,
+      "ties": 3064,
+      "losses": 2428
+    }
+  },
+  "behavior": {
+    "candidate": {
+      "wrong": 0,
+      "long_wait_rate": 0.01953125,
+      "wait_s": 0.159765625,
+      "delivered": 75.5352783203125,
+      "bonus_points": 2457.53173828125,
+      "prep_beyond_open_demand": 4.205322265625,
+      "fresh_returns": 0.0745849609375,
+      "reentry_returns": 1.349609375,
+      "finish_last10": 1.8214111328125
+    },
+    "expanded_mc": {
+      "wrong": 0,
+      "long_wait_rate": 0.020751953125,
+      "wait_s": 0.16668701171875,
+      "delivered": 75.515380859375,
+      "bonus_points": 2457.0556640625,
+      "prep_beyond_open_demand": 4.2342529296875,
+      "fresh_returns": 0.074951171875,
+      "reentry_returns": 1.36181640625,
+      "finish_last10": 1.829833984375
+    },
+    "trajectory": {
+      "wrong": 0,
+      "long_wait_rate": 0.02734375,
+      "wait_s": 0.18048909505208333,
+      "delivered": 75.484619140625,
+      "bonus_points": 2455.04150390625,
+      "prep_beyond_open_demand": 3.3428955078125,
+      "fresh_returns": 0.0,
+      "reentry_returns": 0.0,
+      "finish_last10": 1.811767578125
+    }
+  },
+  "baseline_change_supported": true
+}

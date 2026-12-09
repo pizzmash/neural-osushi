@@ -1,0 +1,30 @@
+{
+  "model": "337203aed76303156e810c4e20b5e1f789eeb116c76e37a9e1a8c23e51b3712c",
+  "parameters": 98146,
+  "anchors": [
+    211200000,
+    1024
+  ],
+  "labels": "f970edc04e53bffafa3e24d42c2e865def93256147e717c115dfd8c99d92ba67",
+  "preserve": "39ff67dfbb7b0bff599ae0a0e8360253ed8e50666b8536b451f7e06cad88abd2",
+  "batch": 384,
+  "dev": [
+    211300000,
+    1152
+  ],
+  "selection": [
+    211400000,
+    3840
+  ],
+  "final": [
+    211500000,
+    9216
+  ],
+  "arms": [
+    "whole",
+    "local",
+    "focus"
+  ],
+  "selection_rule": "Best development checkpoint per arm. Rank finalists by mean score on common selection seeds. Lock before final evaluation. No search.",
+  "promotion": "Require positive lower paired 95% bound with no wrong deliveries on final games. Keep parent available."
+}

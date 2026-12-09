@@ -1,0 +1,108 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>複数手探索の検証 ｜ フェーズ3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18343b;background:#f4f5f2;font:14px/1.65 "Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:26px 28px 60px}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:19px}
+header{border-top:4px solid #193d40;padding:16px 0 0}.pair,.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.label{font:700 12px/1.75 ui-monospace,monospace;letter-spacing:.09em;color:#147469}
+section{margin-top:18px;padding:20px 24px;background:white;border-radius:12px;border:1px solid #d9e3df}
+small,.note{font-size:12px;color:#536c70}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:13px;margin:10px 0}
+td,th{padding:7px 10px;border-bottom:1px solid #e1e7e4}th{background:#f3f6f5;color:#465f61}td:first-child,th:first-child{text-align:left}
+.strong{color:#056c60;font-weight:700}.neg{color:#b04a2d}tr.on td{background:#e5f3ed}#grid tr:hover td{background:#f1f8f5;cursor:pointer}
+input,select,button{font:inherit;color:inherit;padding:6px 10px;background:white;border:1px solid #b6ccc7;border-radius:7px;max-width:100%}
+input{width:126px}select,button{cursor:pointer}button:hover{background:#e8f3ed}button:disabled{opacity:.4;cursor:default}
+#grid button{border:0;background:none;font-weight:600;padding:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffbf59}
+.bar{display:inline-block;width:86px;height:8px;background:#ebf0ed;text-align:left;margin-right:8px}.bar i{display:block;height:8px;background:#248b77}
+.num{display:inline-block;width:59px}#info,#detail{padding:11px 14px;background:#eef5f2;border-left:3px solid #187e6c;margin:10px 0}
+.tools{justify-content:start;margin:10px 0}.different{background:#e8f5ef;color:#016758;font-weight:bold}
+#steps td,#steps th{text-align:left}#steps td:first-child{width:7%}#steps td:not(:first-child){width:23%}footer{margin-top:20px}
+@media(max-width:760px){main,section{padding:13px}h1{font-size:22px}.bar{display:none}td,th{padding:6px}}
+</style>
+<main>
+<header class="pair"><div><div class="label">NEURAL OSUSHI　/　PHASE 03</div><h1>何手先まで考えると得点が伸びるか</h1></div>
+<div><b>expanded-paired</b>　独立環境<div class="note" id="size"></div></div></header>
+<section><h2>一手探索と複数手探索の比較</h2>
+<p>同じ局面から、元のAI、一手だけ変える探索、最大18手を変更できる探索を比較しました。行を選ぶと詳細を表示します。</p>
+<div class="scroll"><table><thead><tr><th>局面</th><th>試合数</th><th>一手 − 元のAI</th><th>複数手 − 元のAI</th><th>複数手 − 一手</th><th>左の差の95%信頼区間</th></tr></thead><tbody id="grid"></tbody></table></div>
+<small>単位は最終得点の平均差です。各試合から1局面を抽出しました。候補選びに8通り、評価に別の12通りの将来乱数を使いました。区間は各行ごとの推定です。</small>
+</section>
+<section><div class="pair"><h2 id="title"></h2><select id="group" aria-label="局面の種類"></select></div>
+<p id="info"></p>
+<div class="scroll"><table><thead><tr><th>選択方法</th><th>最終得点</th><th>待機 秒</th><th>空の往復 回</th><th>シャリ待ち 秒</th><th>海苔待ち 秒</th><th>提供数</th><th>完成ボーナス 回</th><th>余り切り身 枚</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div id="refill" class="scroll"><table><thead><tr><th>選択方法</th><th>最初の2貫で完成した皿</th><th>最後の1貫で完成</th><th>最後が軍艦</th><th>開示から補充完了 秒</th><th>補充前に切った枚数</th><th>補充中に切った枚数</th></tr></thead><tbody id="stock"></tbody></table>
+<div class="note" id="timing"></div>
+<small>残り3貫から最初の補充完了までを追跡しました。開示時間は最後の1貫で完成した皿が補充完了までに更新されない場合を0秒として平均しています。「最後で完成」はそれ以前に完成した皿を含みません。</small></div>
+<p class="note">最終得点は試合全体の値です。待機、往復、提供、ボーナスは分岐から終了まで、切り身の余りは終了時点です。完成優先は最後のシャリで今すぐ完成できる皿を優先する比較用の方策です。</p>
+</section>
+<section><div class="pair"><h2>シードごとの行動列</h2><small id="counter"></small></div>
+<div class="tools"><input id="seed" placeholder="シード検索" aria-label="全シードを検索" inputmode="numeric">
+<select id="sort" aria-label="表示順"><option>一手からの上積みが大きい順</option><option>上積みが小さい順</option><option>元のAIからの改善が大きい順</option><option>シード順</option></select>
+<button id="prev">前へ</button><select id="case" aria-label="試合"></select><button id="next">次へ</button>
+<select id="draw" aria-label="評価用の将来乱数"></select></div>
+<div id="detail"></div><div class="scroll"><table><thead id="scores"></thead><tbody id="steps"></tbody></table></div>
+<small>緑の背景は同じ手数で元のAIと異なる行動です。所要時間や次の注文は経路ごとに変わります。皿は1～4、注文への対応には仕込みから始まる手も含みます。点数は選択中の乱数1通りでの最終得点です。</small></section>
+<footer class="note">学習前の局面診断です。問題が起きたことを後から確認して集めた試合を含みます。これらの群の改善量から全試合の改善幅は推計できません。各探索では同じ数の将来乱数を使い、複数手探索は候補数を増やしています。</footer>
+</main>
+<script>
+const {s,rows}=/*PHASE3*/null;
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('ja-JP'), fix=x=>x.toFixed(2), sign=x=>(x>0?'+':'')+fix(x);
+const names={wait:'4秒以上の連続待機',nori:'2秒以上の海苔待ち',rice:'シャリ待ちが計6秒以上',loop_full:'連続往復・シャリあり',loop_empty:'連続往復・シャリ補充中',last_early:'完成見送り・残り30秒超',last_late:'完成見送り・残り30秒以内',last_control:'残り3貫・無作為抽出',late_bonus:'終盤のボーナス取りこぼし',tail:'下位1%の試合',gap:'旧モデルに300点以上負け',random:'無作為に選んだ通常局面'};
+const list=Object.keys(names).filter(g=>s.groups[g]),arms=['base','one','multi','last'],labels=['元のAI','一手探索','複数手探索','完成優先'];
+const methods=['元の方策に戻す','待機・空の往復を回避','完成できる皿を優先','軍艦を先に処理し最後の完成を狙う','最後の1貫で完成を優先','複数の手で次点候補を試す','別の時点で次点や3位の手を試す'];
+const fish=['マグロ','サーモン','イカ','ウニ','イクラ','エビ','イワシ'];
+const act=a=>a<0?'—':a<28?fish[Math.floor(a/4)]+' → 皿'+(a%4+1):a<31?fish[a-28]+'仕込み':['待機','戻る','切る'][a-31];
+const cell=vs=>'<tr>'+vs.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const num=x=>'<span class="num '+(x>0?'strong':x<0?'neg':'')+'">'+sign(x)+'</span>';
+const max=Math.max(1,...list.map(g=>Math.abs(s.groups[g].over_one.mean)));
+const bar=x=>'<span class="bar"><i style="width:'+Math.abs(x)*100/max+'%;'+(x<0?'background:#bd6743':'')+'"></i></span>'+num(x);
+$('size').textContent=fmt(s.counts.roots)+' 局面　／　'+fmt(s.counts.branches)+' 分岐';
+for(const g of list){
+ const t=s.groups[g];$('group').add(new Option(names[g],g));
+ const tr=$('grid').insertRow();tr.dataset.group=g;
+ for(const v of ['<button>'+names[g]+'</button>',fmt(t.n),num(t.one.mean),num(t.multi.mean),bar(t.over_one.mean),'['+t.over_one.ci.map(sign).join(', ')+']'])tr.insertCell().innerHTML=v;
+ tr.onclick=()=>{$('group').value=g;refresh()};
+}
+for(let i=0;i<12;i++)$('draw').add(new Option('検証 '+(i+1)+' / 12',i));
+let filtered=[];
+function refresh(){
+ const g=$('group').value,t=s.groups[g],v=t.over_one;
+ $('title').textContent=names[g];$('seed').value='';
+ for(const tr of $('grid').rows)tr.classList.toggle('on',tr.dataset.group===g);
+ let note='一手探索と比べて、複数手探索で '+v.better+' 試合が改善、'+v.equal+' 試合が同点、'+v.worse+' 試合が低下しました。元の方策から2回以上判断を変えた経路がある試合は '+t.multi_changed+' 件です。';
+ if(g==='loop_full'&&s.sensitivity[g])note+=' 最低点シード97049428を除いた上積みは '+sign(s.sensitivity[g].over_one.mean)+' 点です。';
+ if(g==='nori'&&s.sensitivity[g])note+=' 前回と重複しない '+s.sensitivity[g].n+' 試合での上積みは '+sign(s.sensitivity[g].over_one.mean)+' 点です。';
+ $('info').textContent=note;
+ const last=g.startsWith('last_')||['rice','loop_empty'].includes(g);
+ $('metrics').innerHTML=arms.slice(0,last?4:3).map((k,i)=>{const a=t.arms[k];return cell([labels[i],...[a.score,a.wait_s,a.returns,a.rice_s,a.nori_s,a.delivered,a.bonus,a.unused].map(fix)])}).join('');
+ $('refill').hidden=!last;
+ const u=s.timing?.[g];
+ $('timing').textContent=u?'最初の2貫の集計は全方式で18手以内に3貫出せた '+fmt(u.complete)+' / '+fmt(u.total)+' 通りが対象です。複数手探索で最初の2貫の提供先かネタが変わった割合は '+fix(u.multi.different_pair*100)+'% でした。':'';
+ $('stock').innerHTML=arms.map((k,i)=>{const a=t.arms[k];return cell([labels[i],u?fix(u[k].first_two):'—',fix(a.last_complete*100)+'%',fix(a.last_wrap*100)+'%',fix(a.lead_s),fix(a.cuts_before),fix(a.cuts_refill)])}).join('');
+ filter();
+}
+function filter(){
+ const q=$('seed').value.trim(),g=$('group').value,m=$('sort').selectedIndex;
+ filtered=rows.filter(r=>q?String(r.seed).includes(q):r.group===g);
+ const delta=r=>r.gain[2]-r.gain[1];
+ filtered.sort((a,b)=>[delta(b)-delta(a),delta(a)-delta(b),b.gain[2]-a.gain[2],a.seed-b.seed][m]||a.seed-b.seed);
+ $('case').replaceChildren(...filtered.map(x=>new Option(x.seed,x.seed)));show();
+}
+function show(){
+ const ix=$('case').selectedIndex,r=filtered[ix],j=$('draw').selectedIndex;
+ $('counter').textContent=fmt(ix+1)+' / '+fmt(filtered.length)+' 試合';
+ $('prev').disabled=ix<=0;$('next').disabled=ix<0||ix+1>=filtered.length;
+ $('scores').innerHTML=$('steps').innerHTML='';
+ if(!r){$('detail').textContent='該当するシードがありません。';return}
+ $('detail').textContent=names[r.group]+'　残り '+fix((10800-r.frame)/60)+' 秒　／　検証12通りの平均で元のAI比 '+sign(r.gain[2])+' 点、一手探索比 '+sign(r.gain[2]-r.gain[1])+' 点。初手の後は「'+methods[r.mode]+'」を選択。';
+ $('scores').innerHTML='<tr><th>手順</th>'+labels.map((v,i)=>'<th>'+v+'　'+fmt(r.scores[i][j])+' 点</th>').join('')+'</tr>';
+ for(let d=0;d<18;d++){
+  const a=r.trace.map(t=>t[j][d]);if(a.every(k=>k<0))break;
+  const tr=$('steps').insertRow();tr.insertCell().textContent=d+1;
+  for(const k of a){const td=tr.insertCell();td.textContent=act(k);if(k!==a[0])td.className='different'}
+ }
+}
+$('group').onchange=refresh;$('seed').oninput=$('sort').onchange=filter;$('case').onchange=$('draw').onchange=show;
+$('prev').onclick=()=>{$('case').selectedIndex--;show()};$('next').onclick=()=>{$('case').selectedIndex++;show()};refresh();
+</script></html>

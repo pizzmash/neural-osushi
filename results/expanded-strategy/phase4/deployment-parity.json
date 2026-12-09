@@ -1,0 +1,22 @@
+{
+  "sha256": "0b022ec5f8c33dc8ac5c3090d468c88b00c94757f0738255e496f341fbe81dfe",
+  "parameters": 98146,
+  "source": "simulated packets through the actual CPU player predictor",
+  "games": [
+    {
+      "seed": 211600000,
+      "decisions": 144,
+      "score": 7580
+    },
+    {
+      "seed": 211600001,
+      "decisions": 144,
+      "score": 7340
+    },
+    {
+      "seed": 211600002,
+      "decisions": 152,
+      "score": 7650
+    }
+  ]
+}

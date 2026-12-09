@@ -1,0 +1,107 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>探索なしの蒸留モデル評価 ｜ フェーズ4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#17353c;font:14px/1.65 "Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:28px 30px 54px}h1,h2,p{margin:0}h1{font-size:29px}h2{font-size:19px;margin-bottom:4px}
+header{border-top:4px solid #17383e;padding:16px 0 3px}.flex{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.note,small{font-size:12px;color:#53686f}.label{font:700 12px/1.7 ui-monospace,monospace;letter-spacing:.08em;color:#107064}
+section{margin-top:18px;border-radius:12px;border:1px solid #dbe4e0;background:white;padding:18px 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid section{min-width:0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:13px;margin:10px 0}
+td,th{padding:7px 10px;border-bottom:1px solid #e2e9e6}th{background:#f1f5f4;color:#4d6569}td:first-child,th:first-child{text-align:left}
+.strong{color:#006c5d;font-weight:700}.bad{color:#ae422a}.winner{background:#e4f3ed}
+#head{border-left:3px solid #228271;margin:8px 0;background:#eef6f3;padding:10px 14px;font-weight:600}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin:8px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+svg{display:block;width:100%;height:auto}svg text{font:12px "Yu Gothic UI",sans-serif;fill:#51676b}
+input,select,button{font:inherit;color:inherit;padding:6px 11px;background:white;border:1px solid #bacfca;border-radius:6px;max-width:100%}
+button,select{cursor:pointer}button:hover{background:#ecf6f0}button:disabled{opacity:.4;cursor:default}input{width:135px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+@media(max-width:810px){.grid{grid-template-columns:1fr;gap:0}main,section{padding:14px}h1{font-size:23px}}
+</style><main>
+<header class="flex"><div><div class="label">NEURAL OSUSHI　/　PHASE 04</div><h1>探索で学んだ判断は試合で活きたか</h1></div>
+<div><b>expanded-paired → expanded-phase4</b><div class="note">独立環境　／　探索なし　／　98,146パラメータ</div></div></header>
+<section><div class="flex"><h2>未使用シードでの最終評価</h2><small id="size"></small></div><p id="head"></p>
+<div class="scroll"><table><thead><tr><th>方策</th><th>平均</th><th>最低</th><th>下位1%</th><th>下位5%</th><th>8,000点以上</th><th>最高</th><th>誤配</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="note" id="test"></p></section>
+<div class="grid"><section><h2>学習中の得点差</h2><p class="note" id="dev"></p>
+<div class="legend" id="series"></div><svg id="chart" viewBox="0 0 495 222" role="img" aria-label="各更新回数での開発用得点差"></svg>
+<small>横軸は各チェックポイントを等間隔で示し、縦軸は元のAIとの差（点）です。各点にマウスを合わせると対応のある95%信頼区間を表示します。</small></section>
+<section><h2>最終評価の得点分布</h2><p class="note">50点ごとの試合数。最初と最後の区間に範囲外も含めています。</p>
+<div class="legend" id="models"></div><svg id="hist" viewBox="0 0 495 222" role="img" aria-label="元のAIと選定候補の得点分布"></svg>
+<small>棒にマウスを合わせると得点帯と試合数を表示します。</small></section></div>
+<section><h2>3方式からのモデル選定</h2><p id="selection" class="note"></p>
+<div class="scroll"><table><thead><tr><th>方式</th><th>更新回数</th><th>平均得点</th><th>元のAIとの差</th><th>95%信頼区間</th><th>通常判断の維持率</th><th>探索の手を選んだ数</th></tr></thead><tbody id="arms"></tbody></table></div>
+<small>最後の2列は学習から外した判断での検査です。維持率は僅差や終盤の局面を多めに含みます。探索の手はフェーズ3で元のAIと異なっていた判断を対象にしました。</small></section>
+<section><h2>待機・往復・注文完成の変化</h2>
+<div class="scroll"><table><thead><tr><th>指標</th><th>元のAI</th><th>蒸留後</th><th>差</th><th>95%信頼区間</th></tr></thead><tbody id="events"></tbody></table></div>
+<p id="last" class="note"></p></section>
+<section id="native" hidden><h2>Unity 高速版での動作確認</h2><p id="nativeText"></p>
+<div class="scroll"><table><thead><tr><th>実機シード</th><th>元のAI</th><th>蒸留後</th><th>差</th></tr></thead><tbody id="nativeRows"></tbody></table></div>
+<small>ランキング送信を無効にした研究用環境で、推論の遅延を含めて無音・4並列で実行しました。8試合ずつの動作確認であり、数点の実力差を判定できる規模ではありません。</small></section>
+<section><div class="flex"><h2>シード別の試合結果</h2><small id="count"></small></div>
+<div class="tools"><input id="seed" placeholder="シード検索" aria-label="シード検索">
+<select id="sort" aria-label="並べ替え"><option>得点差が大きい順</option><option>得点差が小さい順</option><option>蒸留後の高得点順</option><option>蒸留後の低得点順</option><option>シード順</option></select>
+<select id="timing" aria-label="最初の判断変更"><option>すべての試合</option><option>終盤30秒で初めて変更</option><option>残り30秒超で変更</option><option>行動列が同じ</option></select>
+<button id="prev">前へ</button><button id="next">次へ</button></div>
+<div class="scroll"><table><thead><tr><th>シード</th><th>元のAI</th><th>蒸留後</th><th>差</th><th>最初に判断が変わった残り時間</th></tr></thead><tbody id="games"></tbody></table></div>
+<small>独立環境のシードです。実機で同じ注文や得点になる保証はありません。</small></section>
+</main><script>
+const {result:r,selection:l,behavior:b,curves,dev,select,rows,native}=/*REPORT*/null;
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('ja-JP'),fix=x=>x.toFixed(2),pct=x=>fix(x*100)+'%',sig=(x,n=2)=>(x>0?'+':'')+x.toFixed(n),ci=(a,n=2)=>'['+a.map(x=>sig(x,n)).join(', ')+']';
+const tr=(values,c='')=>'<tr class="'+c+'">'+values.map(x=>'<td>'+x+'</td>').join('')+'</tr>',badge=x=>'<span class="'+(x>0?'strong':x<0?'bad':'')+'">'+sig(x)+'</span>';
+const names={whole:'方策全体',local:'待機・補充と終盤',focus:'待機・補充中心'},keys=Object.keys(names),colors=['#047965','#4768b7','#b86824'],q=r.candidate;
+$('size').textContent=fmt(r.n)+' 試合ずつ　／　'+names[r.winner]+'・'+r.step+' 回更新';
+$('head').textContent='平均 '+sig(q.delta)+' 点　　対応のある95%信頼区間 '+ci(q.ci)+'　　'+(r.improvement_supported?'平均得点の向上を確認':'平均得点の向上は未確定');
+$('totals').innerHTML=[r.baseline,q].map((m,i)=>tr([i?'蒸留後':'元のAI',fix(m.mean),fmt(m.minimum),fmt(m.p01),fmt(m.p05),pct(m.above8000),fmt(m.maximum),m.wrong],i?'winner':'')).join('');
+$('test').textContent=fmt(q.wins)+' 勝　'+fmt(q.ties)+' 分　'+fmt(q.losses)+' 敗。各シードの点差の上下1%ずつを除いた平均差は '+sig(r.trimmed_1pct_delta)+' 点です。';
+$('dev').textContent='開発用 '+fmt(dev)+' 試合。全方式で共通のシードを使用。';
+$('selection').textContent='各方式の最良チェックポイントを別の '+fmt(select)+' 試合で比較し、平均得点が最も高い候補を最終評価前に固定しました。';
+const legend=(ls,cs)=>ls.map((v,i)=>'<span><i class="dot" style="background:'+cs[i]+'"></i>'+v+'</span>').join('');
+$('series').innerHTML=legend(Object.values(names),colors);$('models').innerHTML=legend(['元のAI','蒸留後'],['#99a8bc',colors[0]]);
+const text=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>';
+const line=(y,v)=>'<path stroke="#dce6e1" d="M45 '+y+' H480"/>'+text(38,y+4,v,'end');
+const levels=[0,...new Set(keys.flatMap(k=>curves[k].curve.map(v=>v.step)))].sort((a,b)=>a-b);
+const ds=keys.flatMap(k=>curves[k].curve.map(v=>v.dev.delta)),lo=Math.min(-1,Math.floor(Math.min(...ds))),hi=Math.max(1,Math.ceil(Math.max(...ds)));
+const X=i=>54+404*i/(levels.length-1),Y=v=>184-164*(v-lo)/(hi-lo);
+let chart=levels.map((t,i)=>text(X(i),207,t)).join('');
+for(let i=lo;i<=hi;i++)chart+=line(Y(i),i);
+for(const [i,k] of keys.entries()){
+ const m=curves[k].curve,points=[[X(0),Y(0)],...m.map(v=>[X(levels.indexOf(v.step)),Y(v.dev.delta)])];
+ chart+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.5" points="'+points.map(p=>p.join(',')).join(' ')+'"/>';
+ chart+=m.map((v,j)=>'<circle cx="'+points[j+1][0]+'" cy="'+points[j+1][1]+'" r="4.5" fill="'+colors[i]+'"><title>'+names[k]+'　'+v.step+'回　'+sig(v.dev.delta)+' 点　'+ci(v.dev.ci)+'</title></circle>').join('');
+}
+$('chart').innerHTML=chart;
+const bins=[1,2].map(j=>{const a=Array(20).fill(0);for(const row of rows)a[Math.max(0,Math.min(19,Math.floor((row[j]-7200)/50)))]++;return a});
+const max=Math.ceil(Math.max(...bins.flat())/400)*400;
+let hist=[0,.25,.5,.75,1].map(v=>line(184-164*v,fmt(max*v))).join('');
+bins.forEach((bin,j)=>bin.forEach((n,i)=>{const h=164*n/max,x=50+i*21+j*8.7,low=7200+i*50;
+ const range=i===0?'7,250未満':i===19?'8,150以上':fmt(low)+'～'+fmt(low+49);
+ hist+='<rect x="'+x+'" y="'+(184-h)+'" width="8.5" height="'+h+'" fill="'+(j?colors[0]:'#99a8bc')+'"><title>'+(j?'蒸留後':'元のAI')+'　'+range+'　'+fmt(n)+' 試合</title></rect>';
+ if(!j&&i%4===0)hist+=text(x+6,207,fmt(low))
+}));$('hist').innerHTML=hist;
+$('arms').innerHTML=keys.map(k=>{const data=l.comparison[k],info=curves[k].curve.find(v=>v.step===data.step).audit;
+ return tr([names[k],data.step,fix(data.mean),badge(data.delta),ci(data.ci),pct(info.ordinary.agreement),info.phase3.recovered+' / '+info.phase3.n],k===r.winner?'winner':'')}).join('');
+const events={wait4:'4秒以上の連続待機が起きた試合数',nori2:'2秒以上の海苔待ちが起きた試合数',loops3:'3往復以上が起きた試合数',loops10:'10往復以上が起きた試合数',rice_s:'シャリ待ち（秒／試合）',nori_s:'海苔待ち（秒／試合）',returns_ready:'シャリありの空の往復（回／試合）',returns_refill:'シャリ補充中の空の往復（回／試合）',refill_cuts:'シャリ切れ中の仕込み（枚／試合）',unused:'余り切り身（枚／試合）',late_bonus:'最後の10秒で加点された完成ボーナス（回／試合）'};
+$('events').innerHTML=Object.entries(events).map(([k,v],i)=>{const t=b.metrics[k],n=i<4?0:3,f=i<4?r.n:1;return tr([v,(t.parent*f).toFixed(n),(t.candidate*f).toFixed(n),sig(t.delta*f,n),ci(t.ci.map(x=>x*f),n)])}).join('');
+const rate=(a,i)=>pct(1-b.metrics[a+'missed'].sums[i]/b.metrics[a+'opportunities'].sums[i]);
+$('last').textContent='最後のシャリで今すぐ完成できたときの完成率は、残り30秒以内で '+rate('late_',0)+' → '+rate('late_',1)+'、それ以前で '+rate('',0)+' → '+rate('',1)+' でした。';
+if(native){
+ $('native').hidden=false;
+ $('nativeText').textContent='平均 '+fix(native.baseline.mean)+' → '+fix(native.student.mean)+' 点。蒸留後は '+native.wins+' 勝 '+native.ties+' 分 '+native.losses+' 敗、誤配 '+native.student.wrong+' 件。推論の往復時間は平均 '+fix(native.student.ms)+' ms でした。';
+ $('nativeRows').innerHTML=native.rows.map(([seed,a,c])=>tr([seed,fmt(a),fmt(c),badge(c-a)])).join('');
+}
+let start=0,filtered=[];
+function filter(){
+ const q=$('seed').value.trim(),m=$('sort').selectedIndex,t=$('timing').selectedIndex,d=a=>a[2]-a[1];
+ filtered=rows.filter(v=>String(v[0]).includes(q)&&[true,v[3]>=9000,v[3]>=0&&v[3]<9000,v[3]<0][t]);
+ filtered.sort((a,b)=>[d(b)-d(a),d(a)-d(b),b[2]-a[2],a[2]-b[2],a[0]-b[0]][m]||a[0]-b[0]);start=0;draw()
+}
+function draw(){
+ $('games').innerHTML=filtered.slice(start,start+10).map(([seed,a,c,f])=>tr([seed,fmt(a),fmt(c),badge(c-a),f<0?'同じ行動列':fix(180-f/60)+' 秒'])).join('')||'<tr><td colspan="5">一致するシードはありません</td></tr>';
+ $('count').textContent=fmt(filtered.length)+' 試合　'+(filtered.length?(start+1)+' – '+Math.min(start+10,filtered.length):'');
+ $('prev').disabled=!start;$('next').disabled=start+10>=filtered.length
+}
+$('seed').oninput=$('sort').onchange=$('timing').onchange=filter;$('prev').onclick=()=>{start-=10;draw()};$('next').onclick=()=>{start+=10;draw()};filter();
+</script></html>

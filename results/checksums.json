@@ -1,0 +1,19 @@
+{
+  "expanded-strategy/mc/best.pt": "5855b7e64d3c18425961ef33bb05b83654de65835ff1b3aeef77533f5ef57aa7",
+  "expanded-strategy/paired/candidate.pt": "337203aed76303156e810c4e20b5e1f789eeb116c76e37a9e1a8c23e51b3712c",
+  "expanded-strategy/phase4/anchors.npz": "39ff67dfbb7b0bff599ae0a0e8360253ed8e50666b8536b451f7e06cad88abd2",
+  "expanded-strategy/phase4/candidate.pt": "0b022ec5f8c33dc8ac5c3090d468c88b00c94757f0738255e496f341fbe81dfe",
+  "expanded-strategy/phase4/focus/best.pt": "f1211435804f448eccdfc1f9b6b52f394eb177c8a4dfaca038f0cd742006c5d7",
+  "expanded-strategy/phase4/labels.npz": "f970edc04e53bffafa3e24d42c2e865def93256147e717c115dfd8c99d92ba67",
+  "expanded-strategy/phase4/local/best.pt": "77aa58f3ca0854b331a5792d658209dfcf844f7ea8b3837bc85c357ce2289c7f",
+  "expanded-strategy/phase4/whole/best.pt": "0b022ec5f8c33dc8ac5c3090d468c88b00c94757f0738255e496f341fbe81dfe",
+  "expanded-strategy/ppo-final/best.pt": "d58ad0eacab84623e6145a5bfd4984ec9fbdf0ff2b579d5eb6e6e06f48cf8223",
+  "fresh-trim/best.pt": "2cb71314baa32157a1995bdefdc64f848dea8db6bfdb5c2258f0b9aa072a1f64",
+  "fresh-trim/scratch-long/best.pt": "00b36d68d7b5f95d62e91699b0caabf6b43256ee7213f9fef45c226ffad1ea1f",
+  "offline-policy-v2/trajectory/best.pt": "d9957541b5a81057b3b8edb090a7c3a54fc4e99f575b07ea8a903bbe9bf651a3",
+  "preserved-trim/fallback.pt": "b660292d59ab97e33bc05e2f9a1a4b0a9519be3db353ff58d01238a422b254bf",
+  "search-v1/round4-soft/best.pt": "c1c0f6719f0176c2c4e52aadb65ee8954670c64b102002322dd223ec8ea8e2ec",
+  "sim-ppo-v1/stage-4.csv": "a343f565dea61cdf674034c3daf54bd44973fc725df660afcab4a0bd15205d84",
+  "token-policy-v1/raw-observation-scale/best.pt": "d2162615ef9197f00d44b30a84731033dc8833bd10df76bb958cedcae4b484bc",
+  "trajectory-guided-student/ordinary/best.pt": "021acebf759836cd1dfa88350f3244df026b10a1ba85d1d2186586b2aaa90f1f"
+}

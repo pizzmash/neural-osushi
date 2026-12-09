@@ -1,0 +1,86 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>一手を変えた効果 ｜ フェーズ2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#18343b;font:14px/1.65 "Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1190px;padding:28px 30px 60px}h1,h2,h3,p{margin:0}h1{font-size:29px}h2{font-size:19px;margin-bottom:4px}
+header{border-top:4px solid #17383e;padding:16px 0 3px}.split{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+small,.note{color:#50686e;font-size:12px}.label{font:700 12px/1.7 ui-monospace,monospace;letter-spacing:.08em;color:#12746e}
+section{margin-top:18px;border-radius:12px;border:1px solid #dbe4e0;background:white;padding:20px 24px}
+button,input,select{cursor:pointer;color:inherit;background:#fff;border:1px solid #c5d5d2;border-radius:7px;padding:6px 11px;font:inherit}
+button:hover{background:#eff6f3}button.active{color:white;background:#175356;border-color:#175356}button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffc379}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}input{width:146px;cursor:text}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:13px;margin:8px 0}
+th,td{border-bottom:1px solid #e1e7e4;padding:8px 10px}th{color:#496064;background:#f3f6f5;font-weight:600}th:first-child,td:first-child{text-align:left}
+#grid td:first-child,#metrics td:first-child{font-weight:600}.mark{font-weight:700;color:#136e62}.neg{color:#a74d2d}.dim{color:#788686}
+.swing{display:inline-block;position:relative;width:86px;height:8px;background:#eef2ef;margin-right:8px;vertical-align:middle}
+.swing i{position:absolute;height:100%;left:0;top:0;background:#23867a}.swing.red i{background:#bc613b}
+.desc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.desc div{padding:11px 14px;background:#eff5f2;border-radius:6px}
+.desc small{display:block}.desc b{color:#125e54}.gain{display:inline-block;width:66px}#grid td:nth-child(2){color:#63767a}
+#inspect{padding:10px 14px;background:#eff5f2;margin-top:12px;border-left:3px solid #208074}footer{margin-top:18px}#examples tr:hover{background:#f0f6f4}
+@media(max-width:780px){main{padding:14px}section{padding:14px}.desc{grid-template-columns:1fr;gap:6px}.swing{display:none}h1{font-size:23px}}
+</style><main>
+<header class="split"><div><div class="label">NEURAL OSUSHI　/　PHASE 02</div><h1>どの判断で得点を伸ばせるか</h1></div>
+<div><b>expanded-paired</b>　独立環境<div class="note" id="size"></div></div></header>
+<section><h2>選択基準と得点の変化</h2><p>同じ局面で最大4候補を比較しました。将来の注文8通りで手を選び、別の8通りで元のAIとの得点差を測っています。</p>
+<div class="desc"><div><b>A　得点のみ</b><small>終局時の平均得点で選択</small></div><div><b>B　待機・往復を減点</b><small>待機1回につき1点、切らずに戻る再訪1回につき2点</small></div><div><b>C　時間で減点</b><small>待機・空の往復・シャリと海苔の補充待ちを1秒4点</small></div></div>
+<div id="offsets" class="tools"></div>
+<div class="scroll"><table><thead><tr><th>抽出条件</th><th>局面数</th><th>A　平均差</th><th>B　平均差</th><th>C　平均差</th><th>A の95%信頼区間</th></tr></thead><tbody id="grid"></tbody></table></div>
+<p class="note">単位は点。正の値は改善を示します。ペナルティは手を選ぶときだけに使い、採点は全条件ともゲーム得点です。無作為抽出は1試合から1局面を選び、手数に関係なく同じ結果を表示します。</p>
+</section>
+<section><div class="split"><h2>得点・待ち時間・在庫の比較</h2><select id="group" aria-label="抽出条件"></select></div>
+<div class="scroll"><table><thead><tr><th>基準</th><th>元の手を変更</th><th>A と別の手</th><th>得点差</th><th>A との差［95%信頼区間］</th><th>待機回数差</th><th>空の往復回数差</th><th>待ち時間差</th><th>余り切り身差</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div id="inspect"></div>
+<small>待機は「待つ」を選んだ回数です。空の往復は、再訪して何も切らずに戻った場合に数えます。そぎ切りは仕込みに含めます。待ち時間には空の往復と提供工程中の補充待ちも含みます。切り身は終局時点の枚数です。回数・時間・枚数は元のAIとの平均差です。</small></section>
+<section><div class="split"><h2>判断別の記録</h2><small id="counter"></small></div>
+<div class="tools"><input id="seed" placeholder="シード検索" aria-label="シード検索" inputmode="numeric">
+<select id="kind" aria-label="選択条件"><option>選択中の抽出条件</option><option>すべての局面</option><option>基準で判断が分かれた局面</option><option>前後半とも20点以上改善した局面</option></select>
+<select id="sort" aria-label="並び順"><option>Aの改善が大きい順</option><option>Cの改善が大きい順</option><option>シード順</option></select></div>
+<div class="scroll"><table><thead><tr><th>シード</th><th>抽出条件</th><th>時点</th><th>残り秒</th><th>元の手</th><th>A の手・差</th><th>B の手・差</th><th>C の手・差</th></tr></thead><tbody id="examples"></tbody></table></div>
+<div class="split"><small>皿番号は1から4。注文を選んだ後に仕込み工程が入る場合もあります。</small><div><button id="prev">前へ</button> <button id="next">次へ</button></div></div></section>
+<footer class="note">局面から一手だけ置き換え、その後は固定モデルに任せた診断です。発生時・4手前・10手前は別々の試行で、得点差は合計できません。シードは独立環境用です。試合での改善量は再学習後に別途検証する必要があります。</footer>
+</main><script>
+const {results:s,rows}=/*P2*/null;
+const G={random:'無作為抽出',wait:'4秒以上の連続待機',nori:'2秒以上の海苔待ち',rice:'シャリ待ち合計6秒以上',loop_full:'連続往復・シャリあり',loop_empty:'連続往復・シャリ補充中'};
+const keys=Object.keys(G), $=id=>document.getElementById(id), arms=['A','B','C'];
+const fmt=n=>n.toLocaleString('ja-JP'),signed=x=>(x>0?'+':'')+x.toFixed(2),ci=x=>'['+x.map(signed).join(', ')+']';
+const badge=x=>'<span class="gain '+(x>0?'mark':x<0?'neg':'dim')+'">'+signed(x)+'</span>';
+const cell=ax=>'<tr>'+ax.map(y=>'<td>'+y+'</td>').join('')+'</tr>';
+const fish=['マグロ','サーモン','イカ','ウニ','イクラ','エビ','イワシ'];
+const act=k=>k<28?fish[Math.floor(k/4)]+'→皿'+(k%4+1):k<31?fish[k-28]+'仕込み':['待機','戻る','切る'][k-31];
+let lag=0,start=0,filtered=[];
+$('size').textContent=fmt(s.counts.roots)+' 局面　／　'+fmt(s.counts.branches)+' 分岐　／　各16通り';
+keys.forEach(g=>$('group').add(new Option(G[g],g)));
+$('group').value='wait';
+const bucket=g=>s.groups[g][g==='random'?0:lag];
+function refresh(){
+ const max=Math.max(1,...keys.flatMap(g=>arms.map(m=>Math.abs(bucket(g)[m].score))));
+ const bar=x=>'<span class="swing '+(x<0?'red':'')+'"><i style="width:'+Math.abs(x)*100/max+'%"></i></span>'+badge(x);
+ $('grid').innerHTML=keys.map(g=>{const v=bucket(g);return cell([G[g],fmt(v.n),...arms.map(m=>bar(v[m].score)),ci(v.A.ci)])}).join('');
+ const group=$('group').value,b=bucket(group);
+ $('metrics').innerHTML=arms.map(m=>{let a=b[m];return cell([m,a.changed+' / '+b.n,a.different,badge(a.score),m==='A'?'基準':signed(a.vs_A)+'　'+ci(a.vs_A_ci),signed(a.wait_actions),signed(a.empty_count),signed(a.idle_s)+' 秒',signed(a.remaining_slices)+' 枚'])}).join('');
+ const note=['B','C'].map(m=>{let x=b[m].disputed;return x?m+' が A と違う手を選んだ '+x.n+' 局面では、対 A で '+x.wins+' 勝 '+x.ties+' 分 '+x.losses+' 敗、平均 '+signed(x.mean)+' 点。':m+' はすべて A と同じ手です。'});
+ if(group==='loop_full'&&s.sensitivity['without_97049428_'+lag])note.push('最低点シード 97049428 を除くと A の対元モデル平均差は '+signed(s.sensitivity['without_97049428_'+lag].A.score)+' 点。');
+ $('inspect').textContent=note.join('　');
+ document.querySelectorAll('#offsets button').forEach(el=>{el.classList.toggle('active',+el.value===lag);el.setAttribute('aria-pressed',+el.value===lag)});
+ filter();
+}
+function filter(){
+ const q=$('seed').value.trim(),k=$('kind').selectedIndex,m=$('sort').selectedIndex,g=$('group').value;
+ filtered=rows.filter(x=>String(x.seed).includes(q)&&[x.group===g&&(g==='random'||x.lag===lag),true,x.A.action!==x.B.action||x.A.action!==x.C.action,Math.min(x.A.selection,x.A.gain)>=20][k]);
+ filtered.sort((a,b)=>[b.A.gain-a.A.gain,b.C.gain-a.C.gain,a.seed-b.seed][m]||a.seed-b.seed||a.idx-b.idx);
+ start=0;draw();
+}
+function draw(){
+ const n=filtered.length;
+ $('counter').textContent=fmt(n)+' 局面'+(n?'　'+fmt(start+1)+' – '+fmt(Math.min(start+12,n)):'');
+ $('examples').innerHTML=filtered.slice(start,start+12).map(x=>cell([x.seed,G[x.group],x.group==='random'?'任意':x.lag?x.lag+'手前':'発生時',((10800-x.frame)/60).toFixed(2),act(x.original),...arms.map(m=>act(x[m].action)+badge(x[m].gain))])).join('')||'<tr><td colspan="8">条件に合う記録がありません。「すべての局面」もお試しください。</td></tr>';
+ $('prev').disabled=!start;$('next').disabled=start+12>=n;
+}
+for(const t of [0,4,10]){const el=document.createElement('button');el.value=t;el.textContent=t?t+'手前':'発生時';el.onclick=()=>{lag=t;refresh()};$('offsets').appendChild(el)}
+$('group').onchange=()=>{$('kind').selectedIndex=0;refresh()};
+$('seed').oninput=()=>{if($('seed').value)$('kind').selectedIndex=1;filter()};
+$('kind').onchange=$('sort').onchange=filter;$('prev').onclick=()=>{start-=12;draw()};$('next').onclick=()=>{start+=12;draw()};refresh();
+</script></html>

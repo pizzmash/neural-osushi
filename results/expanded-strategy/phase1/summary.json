@@ -1,0 +1,1249 @@
+{
+  "model": "337203aed76303156e810c4e20b5e1f789eeb116c76e37a9e1a8c23e51b3712c",
+  "n": 100000,
+  "first": 97000000,
+  "last": 97099999,
+  "decisions": 14264638,
+  "mean_ci95": [
+    7713.990383591439,
+    7715.878416408561
+  ],
+  "lowest": 3410,
+  "highest": 8200,
+  "percentiles": {
+    "1": 7270.0,
+    "5": 7510.0,
+    "25": 7580.0,
+    "50": 7750.0,
+    "75": 7820.0,
+    "95": 7890.0,
+    "99": 8060.0
+  },
+  "low_seeds": [
+    97049428
+  ],
+  "high_seeds": [
+    97000508,
+    97000901,
+    97006350,
+    97006738,
+    97011725,
+    97011759,
+    97019519,
+    97019659,
+    97021744,
+    97023941,
+    97031087,
+    97034893,
+    97054376,
+    97061510,
+    97061893,
+    97064072,
+    97068371,
+    97068589,
+    97085143,
+    97088923,
+    97098999
+  ],
+  "histogram": {
+    "3410": 1,
+    "6930": 1,
+    "7000": 21,
+    "7030": 1,
+    "7100": 208,
+    "7130": 2,
+    "7170": 98,
+    "7200": 172,
+    "7240": 29,
+    "7270": 672,
+    "7310": 5,
+    "7340": 1190,
+    "7380": 2,
+    "7410": 696,
+    "7440": 1478,
+    "7480": 223,
+    "7510": 6974,
+    "7550": 105,
+    "7580": 19180,
+    "7620": 21,
+    "7650": 7397,
+    "7690": 1,
+    "7720": 1684,
+    "7750": 21734,
+    "7790": 274,
+    "7820": 23110,
+    "7860": 26,
+    "7890": 11415,
+    "7930": 3,
+    "7960": 1327,
+    "8030": 68,
+    "8060": 1570,
+    "8100": 2,
+    "8130": 289,
+    "8200": 21
+  },
+  "by_group": {
+    "all": {
+      "n": 100000,
+      "mean": 7714.9344,
+      "delivered": 75.53445,
+      "bonus": 2457.569,
+      "last10_bonus": 2.0472,
+      "unpaid_bonus": 18118,
+      "unpaid_serve": 42923,
+      "slices": 45.86475,
+      "prep_ahead": 4.26092,
+      "slices_no_rice": 36.97739,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.1577595,
+        "prep": 42.288904333333335,
+        "service": 134.44030949999998,
+        "rice": 3.0800053333333333,
+        "nori": 0.016354666666666667
+      },
+      "flags": {
+        "bottom1": 1000,
+        "above8000": 1950,
+        "wait": 2092,
+        "wait4": 356,
+        "nori": 247,
+        "rice": 5117,
+        "loops": 19828,
+        "loops5": 7178,
+        "loops10": 337,
+        "repeat10": 870,
+        "full_wait": 446,
+        "no_bonus": 18118,
+        "direct": 103,
+        "control": 3000,
+        "compared": 12256,
+        "large_gap": 679
+      },
+      "late_available": 3972,
+      "direct_gain": 0.0869,
+      "wait_with_prep": 1644,
+      "wait_with_ready": 4,
+      "loop_start_no_rice": 19804,
+      "loop_end_no_rice": 19755,
+      "loop_same_fish": 19168,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7628.291449086162,
+          "ahead_300": 96,
+          "tied": 10279,
+          "behind_300": 21
+        },
+        "trajectory": {
+          "mean": 7655.229275456919,
+          "ahead_300": 638,
+          "tied": 4002,
+          "behind_300": 138
+        }
+      }
+    },
+    "bottom1": {
+      "n": 1000,
+      "mean": 7201.54,
+      "delivered": 71.07,
+      "bonus": 2260.8,
+      "last10_bonus": 0.588,
+      "unpaid_bonus": 368,
+      "unpaid_serve": 488,
+      "slices": 47.557,
+      "prep_ahead": 3.552,
+      "slices_no_rice": 34.655,
+      "wrong": 0,
+      "seconds": {
+        "idle": 1.69265,
+        "prep": 45.0702,
+        "service": 127.58143333333334,
+        "rice": 4.672183333333334,
+        "nori": 0.9668666666666667
+      },
+      "flags": {
+        "bottom1": 1000,
+        "above8000": 0,
+        "wait": 279,
+        "wait4": 146,
+        "nori": 118,
+        "rice": 266,
+        "loops": 240,
+        "loops5": 125,
+        "loops10": 20,
+        "repeat10": 36,
+        "full_wait": 19,
+        "no_bonus": 368,
+        "direct": 4,
+        "control": 30,
+        "compared": 1000,
+        "large_gap": 376
+      },
+      "late_available": 8,
+      "direct_gain": 0.4,
+      "wait_with_prep": 253,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 232,
+      "loop_end_no_rice": 220,
+      "loop_same_fish": 234,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7236.91,
+          "ahead_300": 60,
+          "tied": 784,
+          "behind_300": 0
+        },
+        "trajectory": {
+          "mean": 7421.74,
+          "ahead_300": 358,
+          "tied": 121,
+          "behind_300": 0
+        }
+      }
+    },
+    "inclusive": {
+      "n": 1205,
+      "mean": 7213.186721991701,
+      "delivered": 71.15933609958506,
+      "bonus": 2267.46887966805,
+      "last10_bonus": 0.5908713692946058,
+      "unpaid_bonus": 448,
+      "unpaid_serve": 610,
+      "slices": 47.67385892116182,
+      "prep_ahead": 3.5618257261410786,
+      "slices_no_rice": 34.68879668049792,
+      "wrong": 0,
+      "seconds": {
+        "idle": 1.5917704011065008,
+        "prep": 45.18376210235132,
+        "service": 127.73131396957123,
+        "rice": 4.634550484094053,
+        "nori": 0.8419363762102351
+      },
+      "flags": {
+        "bottom1": 1000,
+        "above8000": 0,
+        "wait": 320,
+        "wait4": 163,
+        "nori": 127,
+        "rice": 314,
+        "loops": 301,
+        "loops5": 155,
+        "loops10": 24,
+        "repeat10": 43,
+        "full_wait": 20,
+        "no_bonus": 448,
+        "direct": 4,
+        "control": 34,
+        "compared": 1205,
+        "large_gap": 413
+      },
+      "late_available": 8,
+      "direct_gain": 0.33195020746887965,
+      "wait_with_prep": 290,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 292,
+      "loop_end_no_rice": 275,
+      "loop_same_fish": 293,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7246.1991701244815,
+          "ahead_300": 63,
+          "tied": 955,
+          "behind_300": 0
+        },
+        "trajectory": {
+          "mean": 7420.680497925311,
+          "ahead_300": 394,
+          "tied": 154,
+          "behind_300": 0
+        }
+      }
+    },
+    "rest": {
+      "n": 99000,
+      "mean": 7720.120202020202,
+      "delivered": 75.57954545454545,
+      "bonus": 2459.556565656566,
+      "last10_bonus": 2.0619393939393937,
+      "unpaid_bonus": 17750,
+      "unpaid_serve": 42435,
+      "slices": 45.847656565656564,
+      "prep_ahead": 4.268080808080808,
+      "slices_no_rice": 37.00084848484848,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.14225555555555555,
+        "prep": 42.26081043771044,
+        "service": 134.5095910774411,
+        "rice": 3.063922727272727,
+        "nori": 0.0067535353535353535
+      },
+      "flags": {
+        "bottom1": 0,
+        "above8000": 1950,
+        "wait": 1813,
+        "wait4": 210,
+        "nori": 129,
+        "rice": 4851,
+        "loops": 19588,
+        "loops5": 7053,
+        "loops10": 317,
+        "repeat10": 834,
+        "full_wait": 427,
+        "no_bonus": 17750,
+        "direct": 99,
+        "control": 2970,
+        "compared": 11256,
+        "large_gap": 303
+      },
+      "late_available": 3964,
+      "direct_gain": 0.08373737373737374,
+      "wait_with_prep": 1391,
+      "wait_with_ready": 4,
+      "loop_start_no_rice": 19572,
+      "loop_end_no_rice": 19535,
+      "loop_same_fish": 18934,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7663.0623667377395,
+          "ahead_300": 36,
+          "tied": 9495,
+          "behind_300": 21
+        },
+        "trajectory": {
+          "mean": 7675.972814498934,
+          "ahead_300": 280,
+          "tied": 3881,
+          "behind_300": 138
+        }
+      }
+    },
+    "above8000": {
+      "n": 1950,
+      "mean": 8070.876923076923,
+      "delivered": 78.50358974358974,
+      "bonus": 2596.4102564102564,
+      "last10_bonus": 2.46,
+      "unpaid_bonus": 15,
+      "unpaid_serve": 579,
+      "slices": 42.87230769230769,
+      "prep_ahead": 3.8512820512820514,
+      "slices_no_rice": 37.59025641025641,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.06243589743589743,
+        "prep": 38.847957264957266,
+        "service": 138.2552905982906,
+        "rice": 2.817623931623932,
+        "nori": 2.564102564102564e-05
+      },
+      "flags": {
+        "bottom1": 0,
+        "above8000": 1950,
+        "wait": 10,
+        "wait4": 0,
+        "nori": 0,
+        "rice": 49,
+        "loops": 231,
+        "loops5": 66,
+        "loops10": 2,
+        "repeat10": 7,
+        "full_wait": 8,
+        "no_bonus": 15,
+        "direct": 0,
+        "control": 59,
+        "compared": 125,
+        "large_gap": 0
+      },
+      "late_available": 55,
+      "direct_gain": 0.0,
+      "wait_with_prep": 2,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 231,
+      "loop_end_no_rice": 231,
+      "loop_same_fish": 226,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 8055.68,
+          "ahead_300": 0,
+          "tied": 108,
+          "behind_300": 0
+        },
+        "trajectory": {
+          "mean": 7988.64,
+          "ahead_300": 0,
+          "tied": 44,
+          "behind_300": 3
+        }
+      }
+    },
+    "wait": {
+      "n": 2092,
+      "mean": 7532.825047801147,
+      "delivered": 73.86472275334609,
+      "bonus": 2391.5391969407265,
+      "last10_bonus": 1.5482791586998088,
+      "unpaid_bonus": 443,
+      "unpaid_serve": 874,
+      "slices": 43.79254302103251,
+      "prep_ahead": 4.466061185468451,
+      "slices_no_rice": 34.97753346080306,
+      "wrong": 0,
+      "seconds": {
+        "idle": 3.2559592096876995,
+        "prep": 40.76106596558317,
+        "service": 131.83450446144042,
+        "rice": 4.0947418738049715,
+        "nori": 0.03706182281708094
+      },
+      "flags": {
+        "bottom1": 279,
+        "above8000": 10,
+        "wait": 2092,
+        "wait4": 356,
+        "nori": 10,
+        "rice": 335,
+        "loops": 470,
+        "loops5": 200,
+        "loops10": 21,
+        "repeat10": 46,
+        "full_wait": 419,
+        "no_bonus": 443,
+        "direct": 8,
+        "control": 61,
+        "compared": 791,
+        "large_gap": 289
+      },
+      "late_available": 45,
+      "direct_gain": 0.2820267686424474,
+      "wait_with_prep": 1644,
+      "wait_with_ready": 4,
+      "loop_start_no_rice": 468,
+      "loop_end_no_rice": 461,
+      "loop_same_fish": 452,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7412.123893805309,
+          "ahead_300": 43,
+          "tied": 620,
+          "behind_300": 1
+        },
+        "trajectory": {
+          "mean": 7579.671302149179,
+          "ahead_300": 267,
+          "tied": 80,
+          "behind_300": 6
+        }
+      }
+    },
+    "wait4": {
+      "n": 356,
+      "mean": 7350.646067415731,
+      "delivered": 72.1938202247191,
+      "bonus": 2323.0337078651687,
+      "last10_bonus": 0.9803370786516854,
+      "unpaid_bonus": 72,
+      "unpaid_serve": 132,
+      "slices": 43.52247191011236,
+      "prep_ahead": 4.067415730337078,
+      "slices_no_rice": 35.03089887640449,
+      "wrong": 0,
+      "seconds": {
+        "idle": 6.113576779026217,
+        "prep": 40.689325842696626,
+        "service": 128.94817415730338,
+        "rice": 4.162640449438203,
+        "nori": 0.06961610486891386
+      },
+      "flags": {
+        "bottom1": 146,
+        "above8000": 0,
+        "wait": 356,
+        "wait4": 356,
+        "nori": 2,
+        "rice": 63,
+        "loops": 87,
+        "loops5": 39,
+        "loops10": 9,
+        "repeat10": 15,
+        "full_wait": 3,
+        "no_bonus": 72,
+        "direct": 3,
+        "control": 6,
+        "compared": 356,
+        "large_gap": 176
+      },
+      "late_available": 4,
+      "direct_gain": 0.6460674157303371,
+      "wait_with_prep": 355,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 87,
+      "loop_end_no_rice": 82,
+      "loop_same_fish": 84,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7395.58988764045,
+          "ahead_300": 29,
+          "tied": 270,
+          "behind_300": 0
+        },
+        "trajectory": {
+          "mean": 7600.028089887641,
+          "ahead_300": 164,
+          "tied": 26,
+          "behind_300": 5
+        }
+      }
+    },
+    "nori": {
+      "n": 247,
+      "mean": 7334.6963562753035,
+      "delivered": 71.97570850202429,
+      "bonus": 2315.3846153846152,
+      "last10_bonus": 1.0445344129554657,
+      "unpaid_bonus": 37,
+      "unpaid_serve": 67,
+      "slices": 44.20647773279352,
+      "prep_ahead": 3.866396761133603,
+      "slices_no_rice": 35.76518218623482,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.2954790823211876,
+        "prep": 40.90202429149797,
+        "service": 129.19358974358974,
+        "rice": 3.6719298245614036,
+        "nori": 5.920310391363023
+      },
+      "flags": {
+        "bottom1": 118,
+        "above8000": 0,
+        "wait": 10,
+        "wait4": 2,
+        "nori": 247,
+        "rice": 39,
+        "loops": 54,
+        "loops5": 18,
+        "loops10": 1,
+        "repeat10": 2,
+        "full_wait": 1,
+        "no_bonus": 37,
+        "direct": 1,
+        "control": 6,
+        "compared": 247,
+        "large_gap": 116
+      },
+      "late_available": 1,
+      "direct_gain": 0.4048582995951417,
+      "wait_with_prep": 9,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 54,
+      "loop_end_no_rice": 52,
+      "loop_same_fish": 53,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7382.348178137652,
+          "ahead_300": 21,
+          "tied": 191,
+          "behind_300": 0
+        },
+        "trajectory": {
+          "mean": 7616.396761133603,
+          "ahead_300": 115,
+          "tied": 10,
+          "behind_300": 1
+        }
+      }
+    },
+    "rice": {
+      "n": 5117,
+      "mean": 7639.177252296267,
+      "delivered": 74.85597029509478,
+      "bonus": 2429.99804572992,
+      "last10_bonus": 1.8350596052374437,
+      "unpaid_bonus": 972,
+      "unpaid_serve": 2247,
+      "slices": 41.50654680476842,
+      "prep_ahead": 5.7244479187023645,
+      "slices_no_rice": 32.521594684385384,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.5578952511237053,
+        "prep": 38.475213341150415,
+        "service": 133.97602762035046,
+        "rice": 6.916142270861832,
+        "nori": 0.058054849846915516
+      },
+      "flags": {
+        "bottom1": 266,
+        "above8000": 49,
+        "wait": 335,
+        "wait4": 63,
+        "nori": 39,
+        "rice": 5117,
+        "loops": 1137,
+        "loops5": 395,
+        "loops10": 15,
+        "repeat10": 62,
+        "full_wait": 131,
+        "no_bonus": 972,
+        "direct": 9,
+        "control": 145,
+        "compared": 991,
+        "large_gap": 207
+      },
+      "late_available": 182,
+      "direct_gain": 0.13484463552863005,
+      "wait_with_prep": 229,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 1131,
+      "loop_end_no_rice": 1130,
+      "loop_same_fish": 1100,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7483.673057517659,
+          "ahead_300": 28,
+          "tied": 801,
+          "behind_300": 2
+        },
+        "trajectory": {
+          "mean": 7597.436932391523,
+          "ahead_300": 197,
+          "tied": 219,
+          "behind_300": 3
+        }
+      }
+    },
+    "loops": {
+      "n": 19828,
+      "mean": 7700.115997579181,
+      "delivered": 75.40205769618721,
+      "bonus": 2452.0223925761547,
+      "last10_bonus": 1.8374016542263465,
+      "unpaid_bonus": 3470,
+      "unpaid_serve": 8512,
+      "slices": 43.581349606616904,
+      "prep_ahead": 8.315059511801493,
+      "slices_no_rice": 34.803964091184184,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.16504942505547712,
+        "prep": 41.92764188689396,
+        "service": 134.5230969672517,
+        "rice": 3.3487332728128574,
+        "nori": 0.01881178131934638
+      },
+      "flags": {
+        "bottom1": 240,
+        "above8000": 231,
+        "wait": 470,
+        "wait4": 87,
+        "nori": 54,
+        "rice": 1137,
+        "loops": 19828,
+        "loops5": 7178,
+        "loops10": 337,
+        "repeat10": 870,
+        "full_wait": 83,
+        "no_bonus": 3470,
+        "direct": 20,
+        "control": 604,
+        "compared": 7885,
+        "large_gap": 220
+      },
+      "late_available": 631,
+      "direct_gain": 0.07968529352430906,
+      "wait_with_prep": 385,
+      "wait_with_ready": 2,
+      "loop_start_no_rice": 19804,
+      "loop_end_no_rice": 19755,
+      "loop_same_fish": 19168,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7676.858592263792,
+          "ahead_300": 35,
+          "tied": 6699,
+          "behind_300": 13
+        },
+        "trajectory": {
+          "mean": 7686.686112872543,
+          "ahead_300": 208,
+          "tied": 2839,
+          "behind_300": 96
+        }
+      }
+    },
+    "loops5": {
+      "n": 7178,
+      "mean": 7688.875731401505,
+      "delivered": 75.30161604903873,
+      "bonus": 2447.4087489551407,
+      "last10_bonus": 1.76372248537197,
+      "unpaid_bonus": 1290,
+      "unpaid_serve": 3040,
+      "slices": 42.60532181666202,
+      "prep_ahead": 10.451797157982725,
+      "slices_no_rice": 33.84382836444692,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.18629144608526052,
+        "prep": 42.02351397789542,
+        "service": 134.47463313829294,
+        "rice": 3.279404662394353,
+        "nori": 0.019490108665366396
+      },
+      "flags": {
+        "bottom1": 125,
+        "above8000": 66,
+        "wait": 200,
+        "wait4": 39,
+        "nori": 18,
+        "rice": 395,
+        "loops": 7178,
+        "loops5": 7178,
+        "loops10": 337,
+        "repeat10": 854,
+        "full_wait": 26,
+        "no_bonus": 1290,
+        "direct": 6,
+        "control": 215,
+        "compared": 7178,
+        "large_gap": 140
+      },
+      "late_available": 218,
+      "direct_gain": 0.05433268319866258,
+      "wait_with_prep": 173,
+      "wait_with_ready": 2,
+      "loop_start_no_rice": 7163,
+      "loop_end_no_rice": 7118,
+      "loop_same_fish": 6734,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7689.740874895514,
+          "ahead_300": 22,
+          "tied": 6114,
+          "behind_300": 10
+        },
+        "trajectory": {
+          "mean": 7693.949568124825,
+          "ahead_300": 131,
+          "tied": 2668,
+          "behind_300": 92
+        }
+      }
+    },
+    "loops10": {
+      "n": 337,
+      "mean": 7635.727002967359,
+      "delivered": 74.80415430267063,
+      "bonus": 2425.8160237388724,
+      "last10_bonus": 1.5578635014836795,
+      "unpaid_bonus": 70,
+      "unpaid_serve": 127,
+      "slices": 40.596439169139465,
+      "prep_ahead": 14.970326409495549,
+      "slices_no_rice": 31.578635014836795,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.41567754698318493,
+        "prep": 42.67250247279921,
+        "service": 133.8816518298714,
+        "rice": 2.982344213649852,
+        "nori": 0.03115727002967359
+      },
+      "flags": {
+        "bottom1": 20,
+        "above8000": 2,
+        "wait": 21,
+        "wait4": 9,
+        "nori": 1,
+        "rice": 15,
+        "loops": 337,
+        "loops5": 337,
+        "loops10": 337,
+        "repeat10": 337,
+        "full_wait": 0,
+        "no_bonus": 70,
+        "direct": 1,
+        "control": 10,
+        "compared": 337,
+        "large_gap": 16
+      },
+      "late_available": 7,
+      "direct_gain": 0.29673590504451036,
+      "wait_with_prep": 21,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 334,
+      "loop_end_no_rice": 326,
+      "loop_same_fish": 288,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7636.409495548962,
+          "ahead_300": 2,
+          "tied": 290,
+          "behind_300": 1
+        },
+        "trajectory": {
+          "mean": 7674.629080118694,
+          "ahead_300": 16,
+          "tied": 115,
+          "behind_300": 4
+        }
+      }
+    },
+    "repeat10": {
+      "n": 870,
+      "mean": 7647.367816091954,
+      "delivered": 74.9367816091954,
+      "bonus": 2430.919540229885,
+      "last10_bonus": 1.6011494252873564,
+      "unpaid_bonus": 182,
+      "unpaid_serve": 362,
+      "slices": 40.02758620689655,
+      "prep_ahead": 15.40919540229885,
+      "slices_no_rice": 31.171264367816093,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.3272222222222222,
+        "prep": 41.961187739463604,
+        "service": 134.16852490421456,
+        "rice": 3.5022988505747126,
+        "nori": 0.024099616858237548
+      },
+      "flags": {
+        "bottom1": 36,
+        "above8000": 7,
+        "wait": 46,
+        "wait4": 15,
+        "nori": 2,
+        "rice": 62,
+        "loops": 870,
+        "loops5": 854,
+        "loops10": 337,
+        "repeat10": 870,
+        "full_wait": 3,
+        "no_bonus": 182,
+        "direct": 2,
+        "control": 18,
+        "compared": 855,
+        "large_gap": 33
+      },
+      "late_available": 26,
+      "direct_gain": 0.14942528735632185,
+      "wait_with_prep": 42,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 865,
+      "loop_end_no_rice": 855,
+      "loop_same_fish": 768,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7648.187134502924,
+          "ahead_300": 6,
+          "tied": 727,
+          "behind_300": 2
+        },
+        "trajectory": {
+          "mean": 7673.380116959064,
+          "ahead_300": 31,
+          "tied": 317,
+          "behind_300": 13
+        }
+      }
+    },
+    "full_wait": {
+      "n": 446,
+      "mean": 7670.85201793722,
+      "delivered": 75.1322869955157,
+      "bonus": 2441.255605381166,
+      "last10_bonus": 1.9775784753363228,
+      "unpaid_bonus": 76,
+      "unpaid_serve": 189,
+      "slices": 41.18385650224215,
+      "prep_ahead": 4.643497757847534,
+      "slices_no_rice": 32.60762331838565,
+      "wrong": 0,
+      "seconds": {
+        "idle": 2.5466741405082214,
+        "prep": 37.699177877428994,
+        "service": 134.42881165919283,
+        "rice": 5.301793721973095,
+        "nori": 0.00687593423019432
+      },
+      "flags": {
+        "bottom1": 19,
+        "above8000": 8,
+        "wait": 419,
+        "wait4": 3,
+        "nori": 1,
+        "rice": 131,
+        "loops": 83,
+        "loops5": 26,
+        "loops10": 0,
+        "repeat10": 3,
+        "full_wait": 446,
+        "no_bonus": 76,
+        "direct": 2,
+        "control": 18,
+        "compared": 71,
+        "large_gap": 17
+      },
+      "late_available": 11,
+      "direct_gain": 0.2914798206278027,
+      "wait_with_prep": 11,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 82,
+      "loop_end_no_rice": 82,
+      "loop_same_fish": 82,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7524.225352112676,
+          "ahead_300": 3,
+          "tied": 58,
+          "behind_300": 0
+        },
+        "trajectory": {
+          "mean": 7640.704225352113,
+          "ahead_300": 15,
+          "tied": 14,
+          "behind_300": 0
+        }
+      }
+    },
+    "no_bonus": {
+      "n": 18118,
+      "mean": 7635.0397394855945,
+      "delivered": 75.44028038414837,
+      "bonus": 2405.9609228391655,
+      "last10_bonus": 1.5514405563527984,
+      "unpaid_bonus": 18118,
+      "unpaid_serve": 13392,
+      "slices": 46.19472347941274,
+      "prep_ahead": 4.187051550943813,
+      "slices_no_rice": 36.979578319902856,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.17348953158921146,
+        "prep": 42.6156639805718,
+        "service": 134.07085679066859,
+        "rice": 3.1104628914155352,
+        "nori": 0.012860139088199581
+      },
+      "flags": {
+        "bottom1": 368,
+        "above8000": 15,
+        "wait": 443,
+        "wait4": 72,
+        "nori": 37,
+        "rice": 972,
+        "loops": 3470,
+        "loops5": 1290,
+        "loops10": 70,
+        "repeat10": 182,
+        "full_wait": 76,
+        "no_bonus": 18118,
+        "direct": 88,
+        "control": 559,
+        "compared": 2805,
+        "large_gap": 247
+      },
+      "late_available": 624,
+      "direct_gain": 0.4007064797439011,
+      "wait_with_prep": 371,
+      "wait_with_ready": 2,
+      "loop_start_no_rice": 3466,
+      "loop_end_no_rice": 3457,
+      "loop_same_fish": 3351,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7520.595365418895,
+          "ahead_300": 30,
+          "tied": 2259,
+          "behind_300": 3
+        },
+        "trajectory": {
+          "mean": 7593.147950089126,
+          "ahead_300": 232,
+          "tied": 668,
+          "behind_300": 14
+        }
+      }
+    },
+    "direct": {
+      "n": 103,
+      "mean": 7531.456310679611,
+      "delivered": 74.95145631067962,
+      "bonus": 2331.0679611650485,
+      "last10_bonus": 1.2524271844660195,
+      "unpaid_bonus": 88,
+      "unpaid_serve": 68,
+      "slices": 46.349514563106794,
+      "prep_ahead": 4.048543689320389,
+      "slices_no_rice": 36.79611650485437,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.47928802588996766,
+        "prep": 42.680744336569575,
+        "service": 133.3299352750809,
+        "rice": 3.397249190938511,
+        "nori": 0.09611650485436893
+      },
+      "flags": {
+        "bottom1": 4,
+        "above8000": 0,
+        "wait": 8,
+        "wait4": 3,
+        "nori": 1,
+        "rice": 9,
+        "loops": 20,
+        "loops5": 6,
+        "loops10": 1,
+        "repeat10": 2,
+        "full_wait": 2,
+        "no_bonus": 88,
+        "direct": 103,
+        "control": 4,
+        "compared": 16,
+        "large_gap": 3
+      },
+      "late_available": 103,
+      "direct_gain": 84.36893203883496,
+      "wait_with_prep": 6,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 20,
+      "loop_end_no_rice": 20,
+      "loop_same_fish": 20,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7421.25,
+          "ahead_300": 0,
+          "tied": 14,
+          "behind_300": 0
+        },
+        "trajectory": {
+          "mean": 7555.625,
+          "ahead_300": 3,
+          "tied": 0,
+          "behind_300": 0
+        }
+      }
+    },
+    "control": {
+      "n": 3000,
+      "mean": 7715.236666666667,
+      "delivered": 75.552,
+      "bonus": 2456.766666666667,
+      "last10_bonus": 2.0276666666666667,
+      "unpaid_bonus": 559,
+      "unpaid_serve": 1293,
+      "slices": 45.77766666666667,
+      "prep_ahead": 4.336333333333333,
+      "slices_no_rice": 36.89933333333333,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.15739444444444445,
+        "prep": 42.25559444444445,
+        "service": 134.4633111111111,
+        "rice": 3.0933777777777776,
+        "nori": 0.013655555555555556
+      },
+      "flags": {
+        "bottom1": 30,
+        "above8000": 59,
+        "wait": 61,
+        "wait4": 6,
+        "nori": 6,
+        "rice": 145,
+        "loops": 604,
+        "loops5": 215,
+        "loops10": 10,
+        "repeat10": 18,
+        "full_wait": 18,
+        "no_bonus": 559,
+        "direct": 4,
+        "control": 3000,
+        "compared": 3000,
+        "large_gap": 38
+      },
+      "late_available": 124,
+      "direct_gain": 0.11,
+      "wait_with_prep": 43,
+      "wait_with_ready": 0,
+      "loop_start_no_rice": 604,
+      "loop_end_no_rice": 603,
+      "loop_same_fish": 590,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7714.363333333334,
+          "ahead_300": 3,
+          "tied": 2555,
+          "behind_300": 10
+        },
+        "trajectory": {
+          "mean": 7711.493333333333,
+          "ahead_300": 37,
+          "tied": 1099,
+          "behind_300": 39
+        }
+      }
+    },
+    "compared": {
+      "n": 12256,
+      "mean": 7622.995267624021,
+      "delivered": 74.75057114882506,
+      "bonus": 2421.0917101827677,
+      "last10_bonus": 1.6573922976501305,
+      "unpaid_bonus": 2805,
+      "unpaid_serve": 5364,
+      "slices": 44.363087467362924,
+      "prep_ahead": 7.567313968668407,
+      "slices_no_rice": 34.91914164490861,
+      "wrong": 0,
+      "seconds": {
+        "idle": 0.39256146649260226,
+        "prep": 42.57324031766754,
+        "service": 133.45724407093124,
+        "rice": 3.437290578764143,
+        "nori": 0.12299689947780679
+      },
+      "flags": {
+        "bottom1": 1000,
+        "above8000": 125,
+        "wait": 791,
+        "wait4": 356,
+        "nori": 247,
+        "rice": 991,
+        "loops": 7885,
+        "loops5": 7178,
+        "loops10": 337,
+        "repeat10": 855,
+        "full_wait": 71,
+        "no_bonus": 2805,
+        "direct": 16,
+        "control": 3000,
+        "compared": 12256,
+        "large_gap": 679
+      },
+      "late_available": 356,
+      "direct_gain": 0.09627937336814621,
+      "wait_with_prep": 709,
+      "wait_with_ready": 2,
+      "loop_start_no_rice": 7866,
+      "loop_end_no_rice": 7820,
+      "loop_same_fish": 7430,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7628.291449086162,
+          "ahead_300": 96,
+          "tied": 10279,
+          "behind_300": 21
+        },
+        "trajectory": {
+          "mean": 7655.229275456919,
+          "ahead_300": 638,
+          "tied": 4002,
+          "behind_300": 138
+        }
+      }
+    },
+    "large_gap": {
+      "n": 679,
+      "mean": 7280.7069219440355,
+      "delivered": 71.81737849779087,
+      "bonus": 2287.923416789396,
+      "last10_bonus": 0.8276877761413843,
+      "unpaid_bonus": 247,
+      "unpaid_serve": 334,
+      "slices": 44.68630338733431,
+      "prep_ahead": 4.718703976435935,
+      "slices_no_rice": 33.994108983799705,
+      "wrong": 0,
+      "seconds": {
+        "idle": 2.5215022091310755,
+        "prep": 42.60272459499264,
+        "service": 128.5589592538046,
+        "rice": 4.944894452626412,
+        "nori": 1.355252822778596
+      },
+      "flags": {
+        "bottom1": 376,
+        "above8000": 0,
+        "wait": 289,
+        "wait4": 176,
+        "nori": 116,
+        "rice": 207,
+        "loops": 220,
+        "loops5": 140,
+        "loops10": 16,
+        "repeat10": 33,
+        "full_wait": 17,
+        "no_bonus": 247,
+        "direct": 3,
+        "control": 38,
+        "compared": 679,
+        "large_gap": 679
+      },
+      "late_available": 13,
+      "direct_gain": 0.3387334315169367,
+      "wait_with_prep": 275,
+      "wait_with_ready": 1,
+      "loop_start_no_rice": 210,
+      "loop_end_no_rice": 203,
+      "loop_same_fish": 211,
+      "other_policies": {
+        "expanded_mc": {
+          "mean": 7351.6347569955815,
+          "ahead_300": 96,
+          "tied": 484,
+          "behind_300": 1
+        },
+        "trajectory": {
+          "mean": 7665.876288659794,
+          "ahead_300": 638,
+          "tied": 3,
+          "behind_300": 1
+        }
+      }
+    }
+  },
+  "random_paired": {
+    "expanded_mc": {
+      "n": 3000,
+      "delta": 0.8733333333333333,
+      "ci95": [
+        -0.97675,
+        2.7134999999999976
+      ],
+      "wins": 233,
+      "losses": 212,
+      "ties": 2555
+    },
+    "trajectory": {
+      "n": 3000,
+      "delta": 3.743333333333333,
+      "ci95": [
+        -0.33008333333333334,
+        7.680333333333328
+      ],
+      "wins": 976,
+      "losses": 925,
+      "ties": 1099
+    }
+  },
+  "last_action": {
+    "candidates": 4949,
+    "deltas": {
+      "100": 80,
+      "30": 23
+    }
+  },
+  "inference": {
+    "completed": 100000,
+    "seconds": 937.6778611990021,
+    "decisions": 14264638,
+    "mean": 7714.934399999998,
+    "minimum": 3410,
+    "maximum": 8200,
+    "per_second": 106.64643385323261,
+    "model": "337203aed76303156e810c4e20b5e1f789eeb116c76e37a9e1a8c23e51b3712c"
+  }
+}
