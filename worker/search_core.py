@@ -3,7 +3,6 @@ import copy
 import hashlib
 import json
 import os
-import random
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -48,7 +47,7 @@ class Position:
     history: ObservationHistory
 
     def fork(self, future):
-        return self.with_rng(random.Random(int(future)))
+        return self.with_rng(self.env.new_order_stream(future))
 
     def with_rng(self,rng):
         # A search fork never inherits the real future order stream. All other mutable
