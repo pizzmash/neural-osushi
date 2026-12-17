@@ -1,16 +1,8 @@
-"""Equivalent single-root MC: share state and inference until an order actually consumes randomness."""
+"""Equivalent single-root MC: share state and inference until a branch consumes randomness."""
 import math
-import random
 import numpy as np
 from search_core import END_FRAME,option_indices,continuation_actions
 from search_planner import Planner
-
-class CountedRandom(random.Random):
-    def __init__(self,seed):
-        super().__init__(seed);self.draws=0
-    def random(self):
-        self.draws+=1
-        return super().random()
 
 def advance(group,action):
     pos,scenarios=group
@@ -33,7 +25,7 @@ class PrefixPlanner(Planner):
         seeds=rng.integers(1,2**62,size=cfg.draws)
         values=np.empty((len(options),cfg.draws));live=[]
         for i,opt in enumerate(options):
-            scenarios=[(i,d,CountedRandom(int(s))) for d,s in enumerate(seeds)]
+            scenarios=[(i,d,position.env.new_order_stream(s)) for d,s in enumerate(seeds)]
             start=position.with_rng(scenarios[0][2])
             live.extend(advance((start,scenarios),int(a[opt])))
         self.branches+=values.size;self.decisions+=values.size

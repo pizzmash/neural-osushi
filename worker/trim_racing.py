@@ -10,7 +10,6 @@ from offline_eval import freeze, read
 from planning_env import END_FRAME, OUT, PlanningEnv
 from search_core import Position, digest, option_indices, publish
 from search_eval import PRESETS
-from search_prefix import CountedRandom
 from search_report import pair, stats
 from token_state import ObservationHistory
 from train_trim import HASH, PARENT
@@ -75,7 +74,7 @@ def sample(net, tasks, horizon):
     active = []
     for index, (p, plans, futures) in enumerate(tasks):
         for row, plan in enumerate(plans):
-            draws = [(i, CountedRandom(int(seed))) for i, seed in enumerate(futures)]
+            draws = [(i, p.env.new_order_stream(seed)) for i, seed in enumerate(futures)]
             root = Branch(p.with_rng(draws[0][1]), draws)
             active.extend((index, row, b) for b in root.advance(plan))
     for depth in range(horizon + 1):

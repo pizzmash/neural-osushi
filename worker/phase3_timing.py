@@ -1,6 +1,5 @@
 """Replay recorded prefixes to measure completions on the first two and third servings."""
 import multiprocessing as mp
-import random
 import numpy as np
 
 from phase1_report import action_list
@@ -28,7 +27,7 @@ def replay(job):
         reference=None
         for k,seq in enumerate(paths[:,j]):
             e=base.clone()
-            e.rng=random.Random(int(future))
+            e.rng.seed(int(future))
             e.trace=[]
             for a in seq:
                 if a<0:break

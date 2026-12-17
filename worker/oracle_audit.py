@@ -19,9 +19,9 @@ class Audit(Monitor):
         self.lock = self.staging = self.last_rice = self.last_complete = 0
         self.on_last = False
 
-    def _await_input(self):
+    def _await_input(self, first_tap=None):
         t = self.frame
-        ok = super()._await_input()
+        ok = super()._await_input(first_tap)
         self.lock += self.frame-t
         return ok
 

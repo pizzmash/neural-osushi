@@ -27,8 +27,19 @@ class ReleaseTests(unittest.TestCase):
 
     def test_cpu_reference(self):
         torch.set_num_threads(1)
-        self.assertEqual(evaluate("expanded-phase4", 317200344, 1),
+        self.assertEqual(evaluate("expanded-phase4", 317200344, 1, mode="legacy"),
                          [dict(seed=317200344, score=8200, deliveries=80, wrong=0)])
+        self.assertEqual(evaluate("expanded-phase4", 317200344, 1, mode="unity"),
+                         [dict(seed=317200344, score=7750, deliveries=75, wrong=0)])
+
+    def test_native_seed_and_scene(self):
+        torch.set_num_threads(1)
+        options = dict(mode="unity", scene_start_frame=5004)
+        row, = evaluate("expanded-phase4", 325358340, 1, steps=50, **options)
+        self.assertEqual((row["frame"], row["score"], row["legal_actions"]), (3719, 2860, [32, 33]))
+        self.assertEqual(row["observation"]["orders"], ((6, 1, 0), (2, 2, 6), (0, 5, 2), (1, 6, 1)))
+        self.assertEqual(evaluate("expanded-phase4", 325358340, 1, **options),
+                         [dict(seed=325358340, score=8440, deliveries=82, wrong=0)])
 
     def test_paired_results(self):
         folder = RESULTS / "expanded-strategy/oracle/test"

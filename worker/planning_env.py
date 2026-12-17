@@ -4,14 +4,19 @@ from functools import lru_cache
 from heapq import heappop,heappush
 import json
 import math
+import os
 from numbers import Integral
 from pathlib import Path
 import random
 
 import numpy as np
 
+if __package__:
+    from .order_rng import LegacyOrderStream, OrderStream, WEIGHTS
+else:
+    from order_rng import LegacyOrderStream, OrderStream, WEIGHTS
+
 OUT=Path(__file__).resolve().parents[1]/"results"
-WEIGHTS=(24,25,25,10,10,20,21)
 CAP=(10,10,5,8,8,6,6,14,6)
 RICE,NORI=7,8
 HZ = 60
@@ -62,20 +67,32 @@ def probabilities(other):
     return out
 
 class PlanningEnv:
-    def __init__(self,parameters=None,record_events=False, *, trim_decisions=False, first_cut_input_lock=None):
+    def __init__(self, parameters=None, record_events=False, *, trim_decisions=False,
+                 first_cut_input_lock=None, mode=None):
+        if mode is None:
+            mode = os.environ.get("SUSHI_SIMULATOR_MODE", "unity")
+        if mode not in ("unity", "legacy"):
+            raise ValueError("Simulator mode must be unity or legacy")
+        self.legacy = mode == "legacy"
         self.record_events = record_events
         self.trim_decisions = trim_decisions
         # Older unsplit runs predate the explicit refill input lock at board entry.
-        self.first_cut_input_lock = trim_decisions if first_cut_input_lock is None else first_cut_input_lock
+        if first_cut_input_lock is None:
+            first_cut_input_lock = trim_decisions or not self.legacy
+        self.first_cut_input_lock = first_cut_input_lock
         self.params=parameters if parameters is not None else json.loads((OUT/"planning-parameters.json").read_text())
         self.reset()
 
+    def new_order_stream(self, seed):
+        return LegacyOrderStream(int(seed)) if self.legacy else OrderStream(int(seed))
+
     def reset(self, seed=0, initial=None, replacements=None, *, scene_start_frame=None):
+        """Generate a game from the player's seed. The scene clock is a separate input."""
         if replacements is not None and (initial is None or len(replacements) != 4):
             raise ValueError("External order queues require four initial orders and four replacement queues")
         if initial is not None and len(initial) != 4:
             raise ValueError("Expected four initial orders")
-        self.rng=random.Random(seed)
+        self.rng = self.new_order_stream(seed)
         self.stock=list(CAP); self.fillets=[-1]*10; self.orders=[None]*4; self.given=[[] for _ in range(4)]
         self.external=[list(t) for t in replacements] if replacements is not None else None
         self.journal = []
@@ -100,7 +117,13 @@ class PlanningEnv:
         self.visit_trim = False
         self.board=-1; self.intent=None; self.cut_frame=None; self.board_ready_frame=0; self.visit_cuts=0; self.last_fish=-1; self.held=-1
         self.deliveries=0; self.wrong=0; self.external_exhaustions=0
-        for p in range(4): self.orders[p]=tuple(initial[p]) if initial is not None else self._order(p)
+        # An opening-only override still needs the post-opening stream, including
+        # rejections. Fully scripted replays keep their independent plate queues.
+        if initial is None or (self.external is None and not self.legacy):
+            for p in range(4):
+                self.orders[p] = self._order(p)
+        if initial is not None:
+            self.orders = [tuple(order) for order in initial]
         return self.observe(),{}
 
     def clone(self):
@@ -134,12 +157,7 @@ class PlanningEnv:
         return self._generate_order(p)
 
     def _generate_order(self, p):
-        counts=list(self._other(p)); new=[]
-        for _ in range(3):
-            valid=[f for f in range(7) if counts[f]<5 and new.count(f)<2]
-            f=self.rng.choices(valid,[WEIGHTS[i] for i in valid])[0]
-            counts[f]+=1; new.append(f)
-        return tuple(new)
+        return self.rng.order(self._other(p))
 
     def record(self, kind, item):
         if self.record_events:
@@ -203,6 +221,9 @@ class PlanningEnv:
                 self.record("refill_start", arg)
             elif kind == "refill":
                 self.stock[arg] = CAP[arg]
+                if arg == RICE:
+                    # Each new rice portion gets a random orientation as it appears.
+                    self.rng.skip(CAP[RICE])
                 if arg < 2:
                     self.trimmed[arg] = False
                 self.due_frame[arg] = None
@@ -252,16 +273,21 @@ class PlanningEnv:
             elif f == NORI:
                 before, duration = 38, 570
             else:
-                before = (37, 37, 14, 110, 110, 76, 76)[f]
+                before = self._empty_slab_ticks(f) if f < 3 else (110 if f in (3, 4) else 76)
                 duration = self._raw_refill_duration()
             self.due_frame[f] = self.frame + before + duration
             self._schedule(self.frame + before, "refill_start", f)
 
+    def _empty_slab_ticks(self, fish):
+        # The last cut's recovery also gates the return to the case and refill.
+        recovery = 14 if self.legacy else self.cut_recovery_frames
+        return recovery if fish == 2 else recovery + 23
+
     def cut(self,f):
         if f not in (0,1,2) or -1 not in self.fillets or not self.stock[f]: raise ValueError("Cut unavailable")
+        self.cut_recovery_frames = 13 + scene_duration_extra(self.scene_start_frame, self.frame-1, 12)
         self.consume(f)
         self.fillets[self.fillets.index(-1)]=f
-        self.cut_recovery_frames = 13 + scene_duration_extra(self.scene_start_frame, self.frame-1, 12)
         self.board_ready_frame = self.frame + self.cut_recovery_frames
         self.record("cut", f)
 
@@ -325,11 +351,18 @@ class PlanningEnv:
         self._advance_to(self.frame + frames)
         return self.now < 180
 
-    def _await_input(self):
-        # Restock delivery briefly locks controls. Timed work and scoring continue.
-        while self.frame < self.blocked_until_frame and self.frame < END_FRAME:
-            self._advance_to(self.blocked_until_frame)
-        return self.now < 180
+    def _tap_frame(self, ready, first_tap):
+        # The controller keeps tapping every other frame even during a lock.
+        frame = max(ready, self.blocked_until_frame)
+        return frame if first_tap is None or self.legacy else frame + (frame - first_tap) % 2
+
+    def _await_input(self, first_tap=None):
+        while self.frame < END_FRAME:
+            issue = self._tap_frame(self.frame, first_tap)
+            if issue == self.frame:
+                return True
+            self._advance_to(issue)
+        return False
 
     def _wait_for_stock(self, resource):
         while (not self.stock[resource] or self.refilling[resource]) and self.now < 180:
@@ -341,13 +374,15 @@ class PlanningEnv:
 
     def _press(self, key, transition=1):
         # An input is sampled now. Its first visible effect is on the next snapshot.
-        if not self._await_input():
-            return False
         if key == self.last_key and self.last_key_frame == self.frame - 1:
-            if not self._ticks(1) or not self._await_input():
+            if not self._ticks(1):
                 return False
+        if not self._await_input(self.frame):
+            return False
         self.last_key, self.last_key_frame = key, self.frame
-        return self._ticks(transition)
+        # An accepted one-frame tap can move a cursor or take a slice in
+        # the terminal snapshot even though no further input is possible.
+        return self._ticks(transition) or (not self.legacy and transition == 1)
 
     def _to_case(self):
         if self.station == "make":
@@ -372,15 +407,43 @@ class PlanningEnv:
             staged_until = min(self.usable_frame[RICE], rice_staging_end(self.rice_empty_frame))
             self._advance_to(max(self.frame, staged_until))
 
-    def _slice_ticks(self, fish, first):
-        # Workload differs for an intact slab and the short final squid cut.
+    def _cut_ticks(self, fish):
+        # From accepted confirm to the new slice becoming visible.
         if fish == 2:
-            base = 15 if self.stock[fish] == 1 else 35
-            adjustment = self._setup_adjustment() if first else 2 * self.cut_recovery_frames - 27
-            return base + adjustment
-        if first and (not self.trimmed[fish] if self.trim_decisions else self.stock[fish] == CAP[fish]):
-            return 83
-        return 46 + self._setup_adjustment() if first else 46
+            return 1 if self.stock[fish] == 1 else 21
+        return 32
+
+    def _enter_board(self, fish, plate):
+        if not self._select_raw(fish):
+            return
+        confirm = self.frame - 1
+        split = self.trim_decisions and fish < 2
+        fresh = fish < 2 and (not self.trimmed[fish] if split else self.stock[fish] == CAP[fish])
+        # A fresh slab adds 37 frames of trimming after the 0.2 s movement.
+        entry = (50 if fresh else 13) + scene_duration_extra(self.scene_start_frame, confirm, 12)
+        work = self._cut_ticks(fish)
+        if self.legacy:
+            entry = 50 if fresh else 14
+            work += 1 if fresh else self._setup_adjustment()
+        if not self._ticks(entry):
+            return
+        if split or (self.first_cut_input_lock and (fish < 2 or not self.legacy)):
+            self.board, self.intent, self.visit_cuts = fish, plate, 0
+            self.board_ready_frame = self.frame
+            if self.first_cut_input_lock and not self._await_input():
+                return
+        if not self.legacy:
+            work += (self.frame - confirm) % 2
+        if split:
+            self.visit_trim = fresh
+            self.trimmed[fish] = True
+            self.first_cut_ticks = work
+            return
+        if self._ticks(work):
+            self.board, self.intent, self.visit_cuts = fish, plate, 1
+            self.cut(fish)
+            if not self.stock[fish] or -1 not in self.fillets:
+                self._leave()
 
     def _setup_adjustment(self):
         return 2 * scene_duration_extra(self.scene_start_frame, self.frame-1, 12) - 1
@@ -417,6 +480,8 @@ class PlanningEnv:
             if not self._press("confirm"):
                 return
             self.fillets[self.tray_cursor] = -1
+        # Selection and assembly share a continuous sequence of confirm taps.
+        first_tap = self.frame if on_board else self.frame - 1
         setup = 1
         if not on_board:
             setup = 15 + self._setup_adjustment()
@@ -424,7 +489,7 @@ class PlanningEnv:
             return
         if not self._wait_for_stock(RICE) or (wrapped and not self._wait_for_stock(NORI)):
             return
-        if not self._await_input():
+        if not self._await_input(first_tap):
             return
         # A refill on the visibility frame cannot revoke the preceding input.
         self._ticks(1)
@@ -432,11 +497,20 @@ class PlanningEnv:
             self.consume(fish)
         self.consume(RICE, fish)
         self.held = fish
+        started = self.frame
+        # The controller moves the plate cursor during assembly, even if the
+        # round ends before the piece is ready to be served.
+        if not self.legacy:
+            while self.plate_cursor != plate:
+                direction = 1 if plate > self.plate_cursor else -1
+                if not self._press("right" if direction > 0 else "left"):
+                    return
+                self.plate_cursor += direction
         if wrapped:
-            if not self._ticks(72):
+            if not self._ticks(max(0, started + 72 - self.frame)):
                 return
             self.consume(NORI)
-        if not self._ticks(39 if wrapped else 77):
+        if not self._ticks(max(0, started + (111 if wrapped else 77) - self.frame)):
             return
         if not self._submit(plate):
             return
@@ -449,7 +523,7 @@ class PlanningEnv:
         self.last_fish = fish if self.station == "make" else -1
 
     def _submit(self, plate):
-        if not self._await_input():
+        if not self._await_input(self.frame):
             return False
         # The last active input can change the terminal snapshot, even with no new decision.
         self._ticks(1)
@@ -472,7 +546,7 @@ class PlanningEnv:
         self.station = "case"
         self.last_fish = -1
         if not self.stock[fish]:
-            ready = self._ticks(14 if fish == 2 else 37)
+            ready = self._ticks(self._empty_slab_ticks(fish))
         else:
             available = max(self.frame, self.board_ready_frame)
             # Back is repeated every other frame, even before the machine is ready.
@@ -502,8 +576,11 @@ class PlanningEnv:
         elif a==33:
             f=self.board
             if self.cut_frame is None:
+                # Squid cuts finish between confirm taps, other cuts on a tap.
+                last_cut = self.board_ready_frame - self.cut_recovery_frames
+                first_tap = last_cut + int(f == 2)
                 while self.frame < END_FRAME:
-                    issue = max(self.frame, self.board_ready_frame, self.blocked_until_frame)
+                    issue = self._tap_frame(max(self.frame, self.board_ready_frame), first_tap)
                     rice_ready = self.due_frame[RICE]
                     if rice_ready is not None and self.frame < rice_ready <= issue:
                         # No cut has been accepted yet. The next decision can cancel it.
@@ -514,7 +591,10 @@ class PlanningEnv:
                     self._advance_to(issue)
                 if self.frame >= END_FRAME:
                     return self.observe(),self.points-before,True,False,{}
-                self.cut_frame = self.frame + self._slice_ticks(f, first=False) - self.cut_recovery_frames
+                work = self._cut_ticks(f)
+                if self.legacy:
+                    work += (self.board_ready_frame - first_tap) % 2
+                self.cut_frame = self.frame + work
                 self._schedule(self.cut_frame, "slice", f)
             rice_ready = self.due_frame[RICE]
             if rice_ready is not None and self.frame < rice_ready < self.cut_frame:
@@ -525,35 +605,7 @@ class PlanningEnv:
         else:
             prep=a>=28; f=a-28 if prep else a//4; p=None if prep else a%4
             if prep or (f<3 and f not in self.fillets):
-                self._select_raw(f)
-                total = self._slice_ticks(f, first=True)
-                if self.trim_decisions and f < 2:
-                    self.visit_trim = not self.trimmed[f]
-                    # The confirm press already consumed the first observed tick.
-                    entry = 50 if self.visit_trim else 14
-                    self._ticks(entry)
-                    if self.frame < END_FRAME:
-                        self.board, self.intent, self.visit_cuts = f, p, 0
-                        self.board_ready_frame = self.frame
-                        self.first_cut_ticks = total - entry
-                        self.trimmed[f] = True
-                        if self.first_cut_input_lock:
-                            self._await_input()
-                else:
-                    if f<2 and self.first_cut_input_lock:
-                        # Execute the original macro on the same physical clock as the split action.
-                        entry=50 if self.stock[f]==CAP[f] else 14
-                        self._ticks(entry)
-                        if self.frame<END_FRAME:
-                            self.board,self.intent,self.visit_cuts=f,p,0
-                            self.board_ready_frame=self.frame
-                            self._await_input()
-                        self._ticks(total-entry)
-                    else:
-                        self._ticks(total)
-                    if self.now<180:
-                        self.raw_cursor=f; self.cut(f); self.board=f; self.intent=p; self.visit_cuts=1
-                        if not self.stock[f] or -1 not in self.fillets: self._leave()
+                self._enter_board(f, p)
             else: self._serve(f,p)
         return self.observe(),self.points-before,self.now>=180,False,{}
 

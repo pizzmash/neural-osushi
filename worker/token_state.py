@@ -1,4 +1,4 @@
-"""Numerical observations for the offline research environment."""
+"""Observable numeric state shared by the simulator and the local player."""
 from functools import lru_cache
 import numpy as np
 from planning_env import CAP, REMAINING, probabilities
@@ -85,6 +85,17 @@ def add_board_state(t, trimmed, board, cuts, new_trim):
     if board >= 0:
         t[0, 38] = cuts / 10.
         t[0, 39] = new_trim and cuts == 0
+
+def player_state(obs, board, target, history, forecast):
+    from planning_eval import raw, tickets, given
+    history = history.at_decision(len(obs)==98 and board in (0,1) and obs[96]==0)
+    t = encode(obs[0] / 1000., raw(obs), [bool(v) for v in list(obs[19:32:2]) + [obs[9], obs[11]]],
+                  list(obs[32:42]), tickets(obs), given(obs), obs[3:6], board, target, history, forecast)
+    if len(obs) == 98:
+        add_board_state(t, obs[94:96], board, obs[96], obs[97])
+        if history.preserve_parent:
+            t[0,37] = history.first_return_used
+    return t
 
 def pack(rows, ids):
     if not 0 < len(ids) <= OPTIONS:

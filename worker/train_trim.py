@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 import os
 import time
-import random
+import copy
 
 import numpy as np
 import torch
@@ -187,9 +187,7 @@ def collect(net, shard, games, draws, reuse=False, *, dest=DEST, seed_base=None,
                     here.observe()
                 # Entry can open an order. Both continuations share the state
                 # of the RNG *after* that transition.
-                other_rng = random.Random()
-                other_rng.setstate(here.env.rng.getstate())
-                leave = here.with_rng(other_rng)
+                leave = here.with_rng(copy.copy(here.env.rng))
                 here.env.step(33)
                 leave.env.step(32)
                 conditional[board_key][1].append(len(branches))

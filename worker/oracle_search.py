@@ -6,7 +6,7 @@ The blind arm commits these edits, never actions from a hypothetical order strea
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import multiprocessing as mp
-import random
+import copy
 import time
 from pathlib import Path
 
@@ -40,9 +40,7 @@ def start(seed):
 def clone(p):
     # Copy the stream, not the outcomes. Each branch calls the original generator
     # with its own active plates, even after two completion orders diverge.
-    rng = random.Random(0)
-    rng.setstate(p.env.rng.getstate())
-    return p.with_rng(rng)
+    return p.with_rng(copy.copy(p.env.rng))
 
 
 def edits(offset, stage, sweep, old):
