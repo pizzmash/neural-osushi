@@ -1,5 +1,7 @@
 * text=auto eol=lf
 *.pt binary
+*.cmd text eol=crlf
+*.gz binary
 *.npz binary
 *.csv -text
 results/planning-parameters.json -text

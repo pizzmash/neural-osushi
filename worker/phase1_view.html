@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>判断の検証 ｜ expanded-paired</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f2;color:#18343b;margin:0;font:14px/1.65 "Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;margin:auto;padding:26px 32px 52px}header,.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid #17383e;padding-top:18px}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:.02em}h2{font-size:19px;margin-bottom:5px}h3{font-size:15px}
+.kicker{font:bold 12px/1.7 ui-monospace,monospace;color:#12746e;letter-spacing:.08em}small,.muted{color:#546c70;font-size:12px}
+section,.card{background:#fff;border:1px solid #dde3df;border-radius:12px;padding:20px 24px;margin-top:17px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.card{padding:14px 20px}.card b{display:block;font-size:26px;font-weight:650;line-height:1.4}
+.case{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.case>div{padding:15px 19px;background:#f4f7f6;border-radius:8px}
+strong{color:#146960}em{font-style:normal;color:#a34524;font-weight:600}.bar{height:7px;background:#e7eeec;border-radius:4px;overflow:hidden}
+.bar div{height:100%;background:#18837a;border-radius:4px}.bar.other div{background:#c26c43}
+.timing{display:grid;grid-template-columns:106px 1fr 60px;align-items:center;gap:6px;font-size:13px}.timing span{text-align:right}
+button,input,select{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #c9d6d4;border-radius:7px;padding:6px 11px}button:hover{background:#eef4f2}
+input{cursor:text;width:160px}button:disabled{opacity:.4;cursor:default}button.active{background:#164b4e;color:white;border-color:#164b4e}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e3a45b}#tabs,.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+.comparison{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}.comparison section{min-width:0}
+.line{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline;margin:2px 0}.big{font-size:23px;font-weight:650}
+.hist{display:flex;gap:4px;align-items:end;height:106px;margin:14px 0 4px;border-bottom:1px solid #bccdc9}
+.hist div{background:#298579;flex:1;border-radius:3px 3px 0 0;position:relative}.hist div.low{background:#bf6339}.hist div:hover{background:#172f36}
+.hist div:hover:after{content:attr(data-note);position:absolute;bottom:90%;padding:4px 9px;z-index:2;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;background:#17383e;border-radius:5px;font-size:12px}
+.axis{display:flex;justify-content:space-between;color:#546c70;font-size:11px}.spacer{height:9px}
+.scroll{overflow-x:auto;margin:9px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:13px}th,td{border-bottom:1px solid #e1e7e4;padding:8px}
+th{color:#496064;background:#f3f6f5;font-weight:600}th:first-child,td:first-child{text-align:left}td:first-child{font-family:monospace;font-size:14px}
+tbody tr:hover,tbody tr.sel{background:#e5f3ef}tbody tr{cursor:pointer}td button{padding:0 5px;background:transparent;border:0;text-decoration:underline}
+#detail{padding:12px 16px;border-left:3px solid #178073;background:#eef5f2;margin-top:12px}#detail:empty{display:none}
+.badge{display:inline-block;background:#e9f4ef;border-radius:4px;padding:1px 6px;color:#155f56;font-size:12px;margin-left:4px}footer{font-size:12px;color:#50696d;margin-top:16px}code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:850px){main{padding:16px}.stats{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.card{margin:0}.card:first-child{grid-column:span 2}
+.case,.comparison{grid-template-columns:1fr;gap:8px}section{padding:15px}.comparison section+section{margin-top:5px}h1{font-size:23px}}
+</style>
+<main>
+<header><div><div class="kicker">NEURAL OSUSHI　 /　 PHASE 01</div><h1>低得点の試合で何が起きたか</h1></div>
+<div><b>expanded-paired</b>　独立環境・探索なし<p class="muted" id="range"></p></div></header>
+<div class="stats" id="stats"></div>
+<section><div class="spread"><h2>一手だけ変えたときの得点</h2><small>元の局面から分岐し、その後は同じモデルで終局までプレイ</small></div>
+<div id="tabs"></div><div id="case" class="case"></div>
+<p class="muted" style="margin-top:10px">特徴の異なる局面を選んだ事例検証です。将来の注文は候補間でそろえています。同じ手を他の局面でも選ぶ効果は未検証です。</p></section>
+<div class="comparison">
+<section><h2>得点分布</h2><p class="muted">各棒は100点幅。7,000点未満は左端にまとめました。</p>
+<div class="hist" id="hist"></div><div class="axis" id="axis"></div>
+<p id="distribution" style="margin-top:9px"></p></section>
+<section><h2>1試合あたりの待ち時間</h2><p class="muted"><em>下位1%</em> と <strong>全試合</strong> の平均秒数。重複を除いて集計。</p>
+<div class="spacer"></div><div id="bars"></div></section>
+</div>
+<section id="sampleBox"><h2>別の試合でも同じ変更が効いたか</h2>
+<p class="muted">先頭7万試合から上の4例を除外し、条件ごとに最大64局面を抽出。各局面で将来の注文を8通りに変え、平均得点差で分類しました。</p>
+<div class="scroll"><table><thead><tr><th>対象</th><th>変更内容</th><th>局面数</th><th>改善</th><th>同点</th><th>低下</th><th>平均差</th><th>95%信頼区間</th></tr></thead><tbody id="sampleRows"></tbody></table></div>
+<small>ここでの点差は条件に当てはまる局面での比較です。全試合の平均得点が同じ幅で上がるわけではありません。</small></section>
+<section><div class="spread"><h2>シード別に調べる</h2><small id="count"></small></div>
+<div class="tools"><select id="filter" aria-label="絞り込み"></select>
+<input id="seed" placeholder="シードを検索" aria-label="シードを検索" inputmode="numeric">
+<select id="sort" aria-label="並び順"></select><button id="clear">全試合に戻す</button></div>
+<div id="detail"></div><div class="scroll">
+<table><thead><tr><th>シード</th><th>得点</th><th>旧MC</th><th>trajectory</th><th>提供数</th><th>待機</th><th>シャリ待ち</th><th>海苔待ち</th><th>連続往復</th><th>未加点のボーナス</th><th>終盤の改善例</th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="spread"><small>時間は秒。旧MC は expanded-mc。比較を実施していない欄は「—」です。</small><div><button id="prev">前へ</button> <button id="next">次へ</button></div></div>
+<div class="spacer"></div><p class="muted">連続往復は、そぎ切り済みの柵を再度出して切らずに戻した最長連続回数です。未加点は終了時刻を過ぎた予約分です。終盤の改善例は、残り10秒以内に手持ちの食材で完成できる別の皿を一度だけ提供し、以降は操作しない場合の得点増です。</p>
+</section>
+<footer>シードは独立環境専用です。実機で同じ注文列になる保証はありません。対照となる無作為抽出以外は、低得点や特定の挙動を条件に比較対象を選んでいます。全体の優劣の評価には無作為抽出を使ってください。</footer>
+</main>
+<script>
+const payload=/*PHASE1_DATA*/null;
+const {summary:s,examples,rows}=payload, $=id=>document.getElementById(id), fmt=(x,n=0)=>x.toLocaleString('ja-JP',{minimumFractionDigits:n,maximumFractionDigits:n});
+const all=s.by_group.all, tail=s.by_group.bottom1, sec=x=>(x/60).toFixed(2),score=x=>x<0?'—':fmt(x);
+const fish=['マグロ','サーモン','イカ','ウニ','イクラ','エビ','イワシ'];
+function action(a,board){return a<28?fish[Math.floor(a/4)]+'を第'+(a%4+1)+'皿へ':a<31?fish[a-28]+'を仕込む':a==31?'待つ':a==32?'切らずに戻る':fish[board]+'を1枚切る'}
+$('range').textContent='シード '+s.first+' – '+s.last+'　／　'+fmt(s.decisions)+' 判断';
+$('stats').innerHTML=[['試合数',fmt(s.n)],['平均得点',fmt(all.mean,2)],['下位1%の平均',fmt(tail.mean,2)],['最低点',fmt(s.lowest)],['8,000点以上',fmt(all.flags.above8000/s.n*100,2)+'%']].map(([l,v])=>'<div class="card"><small>'+l+'</small><b>'+v+'</b></div>').join('');
+const labels={loop:'まな板の往復',wait:'連続待機',nori:'海苔待ち'};
+function showCase(i){
+ const x=examples[i]; if(!x)return;
+ [...$('tabs').children].forEach((el,k)=>{el.classList.toggle('active',i===k);el.setAttribute('aria-pressed',i===k)});
+ const [a,b]=x.logged_order_scores,t=x.stock,alt=action(x.alternative,x.board),base=action(x.selected,x.board);
+ $('case').innerHTML='<div><small>残り '+sec(10800-x.frame)+' 秒　／　シャリ '+t[7]+'　海苔 '+t[8]+'　トレイの空き '+x.tray.filter(f=>f<0).length+'</small><div class="line"><span>'+base+'</span><b>'+fmt(a)+' 点</b></div><div class="line"><strong>'+alt+'</strong><strong>'+fmt(b)+' 点</strong></div></div>'+
+ '<div><small>将来の注文を変えた '+x.future_pairs+' 通りでの平均点差</small><div class="line"><strong class="big">'+(x.mean_delta>0?'+':'')+fmt(x.mean_delta,2)+' 点</strong><span>'+x.wins+'勝 '+x.ties+'分 '+x.losses+'敗</span></div><small>代替行動から元の行動の得点を引いた値</small></div>';
+}
+examples.forEach((x,i)=>{const b=document.createElement('button');b.textContent=labels[x.kind]+(x.kind==='loop'?(x.stock[7]?'・シャリあり':'・補充中'):'')+'　'+x.seed;b.onclick=()=>showCase(i);$('tabs').appendChild(b)});showCase(0);
+const hist=Array(Math.floor((s.highest-7000)/100)+2).fill(0);
+for(const [x,n] of Object.entries(s.histogram))hist[Math.max(0,Math.floor((x-7000)/100)+1)]+=n;
+$('hist').innerHTML=hist.map((n,i)=>'<div class="'+(i<4?'low':'')+'" style="height:'+Math.max(n?2:0,100*n/Math.max(...hist))+'%" data-note="'+(i?fmt(6900+i*100)+'点台':'7,000点未満')+'　'+fmt(n)+'試合"></div>').join('');
+$('axis').innerHTML=hist.map((_,i)=>'<span style="flex:1;position:relative;height:18px"><span style="white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%)">'+(i===0?'未満':i%3===1?fmt(6900+100*i):'')+'</span></span>').join('');
+const changes={wait:['連続待機 4秒以上','次点の調理・提供'],nori:['海苔待ち 2秒以上','軍艦以外の調理・提供'],rice_available:['連続往復・シャリあり','1枚切る'],rice_pending:['連続往復・シャリ補充中','1枚切る']};
+const sign=v=>(v>0?'+':'')+fmt(v,2);
+$('sampleBox').hidden=!Object.keys(payload.sample).length;
+for(const [key,v] of Object.entries(payload.sample)){
+ const cell=[...changes[key],v.evaluated,v.positive,v.tied,v.negative,sign(v.mean)+' 点',v.ci95.map(sign).join(' 〜 ')];
+ $('sampleRows').innerHTML+='<tr style="cursor:default">'+cell.map(val=>'<td>'+val+'</td>').join('')+'</tr>';
+}
+$('distribution').innerHTML='下位1%の境界 <b>'+fmt(s.percentiles['1'])+'</b>　中央値 <b>'+fmt(s.percentiles['50'])+'</b>　最高 <b>'+fmt(s.highest)+'</b>';
+const max=Math.max(...[tail,all].map(t=>Math.max(t.seconds.idle,t.seconds.rice,t.seconds.nori)));
+$('bars').innerHTML=['idle','rice','nori'].map((k,i)=>[tail,all].map((g,j)=>'<div class="timing"><b>'+(j?'':['待機を選択','シャリ補充','海苔補充'][i])+'</b><div class="bar '+(j?'':'other')+'"><div style="width:'+100*g.seconds[k]/max+'%"></div></div><span>'+fmt(g.seconds[k],2)+' 秒</span></div>').join('')).join('');
+const filters=[['全試合',r=>true],['下位1%',r=>r[14]],['2秒以上の連続待機',r=>r[11]>=120],['海苔を一度に2秒以上待つ',r=>r[21]>=120],['シャリ待ちの合計6秒以上',r=>r[6]>=360],['連続3往復以上・シャリあり',r=>r[10]===0],['連続3往復以上・補充中',r=>r[10]===1],['他モデルに300点以上負け',r=>Math.max(r[2],r[3])-r[1]>=300],['ボーナスが時間外',r=>r[12]>0],['終盤の一手で改善',r=>r[13]>0],['無作為の対照試合',r=>r[20]]];
+const sorts=[['得点が低い順',r=>r[1]],['得点が高い順',r=>-r[1]],['連続待機が長い順',r=>-r[11]],['シャリ待ちが長い順',r=>-r[6]],['海苔待ちが長い順',r=>-r[7]],['連続往復が多い順',r=>-r[8]],['他モデルとの差が大きい順',r=>r[1]-Math.max(r[2],r[3])],['シード順',r=>r[0]]];
+for(const [id,choices] of [['filter',filters],['sort',sorts]])choices.forEach(([name],i)=>$(id).add(new Option(name,i)));
+let filtered=[],offset=0,selected=null;const page=12;
+function draw(){
+ const batch=filtered.slice(offset,offset+page);
+ if(!batch.includes(selected)) selected=batch[0];
+ $('count').textContent=fmt(filtered.length)+' 試合'+(filtered.length?'　'+fmt(offset+1)+' – '+fmt(offset+batch.length)+' 件':'');
+ $('list').innerHTML=batch.map((r,i)=>'<tr class="'+(r===selected?'sel':'')+'"><td><button>'+r[0]+'</button></td><td><b>'+score(r[1])+'</b></td><td>'+score(r[2])+'</td><td>'+score(r[3])+'</td><td>'+r[4]+'</td><td>'+sec(r[5])+'</td><td>'+sec(r[6])+'</td><td>'+sec(r[7])+'</td><td>'+r[8]+' 回</td><td>'+100*r[12]+' 点</td><td>'+(r[13]?'+'+r[13]:'—')+'</td></tr>').join('')||'<tr><td colspan="11">該当する試合はありません。</td></tr>';
+ [...$('list').children].forEach((el,i)=>{el.onclick=()=>{if(batch[i]){selected=batch[i];draw()}}});
+ const r=selected;
+ $('detail').innerHTML=r?'<b>'+r[0]+'</b>　完成ボーナス '+fmt(r[16]*100)+' 点（最後の10秒で '+r[18]+' 件加点）　最長連続待機 '+sec(r[11])+' 秒　最長の往復 '+sec(r[9])+' 秒'+(r[10]>=0?'（開始時はシャリ'+(r[10]?'補充中':'あり')+'）':'')+(r[20]?'<span class="badge">無作為抽出</span>':''):'';
+ $('prev').disabled=offset===0;$('next').disabled=offset+page>=filtered.length;
+}
+function filter(){
+ const q=$('seed').value.trim(),value=sorts[$('sort').value][1],match=filters[$('filter').value][1];
+ filtered=rows.filter(r=>match(r)&&(!q||String(r[0]).includes(q))).sort((a,b)=>value(a)-value(b)||a[0]-b[0]);
+ offset=0;selected=null;draw();
+}
+$('filter').onchange=$('sort').onchange=$('seed').oninput=filter;
+$('clear').onclick=()=>{$('filter').value=$('sort').value=0;$('seed').value='';filter()};
+$('prev').onclick=()=>{offset-=page;draw()};$('next').onclick=()=>{offset+=page;draw()};filter();
+</script></html>

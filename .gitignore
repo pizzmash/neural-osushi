@@ -9,6 +9,12 @@ results/
 *.npy
 *.mkv
 *.mp4
+*.webm
+*.mov
+*.mp3
+*.m4a
+*.ogg
+control.json
 *.wav
 *.dll
 *.exe
